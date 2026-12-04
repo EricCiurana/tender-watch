@@ -1,0 +1,13 @@
+# Real company profiles are confidential
+profiles/*.local.yaml
+
+# Real downloads used while developing (official data, but large and changing)
+samples/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+build/

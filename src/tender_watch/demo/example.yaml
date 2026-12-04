@@ -1,0 +1,56 @@
+# FICTIONAL company profile, for development and the demo. Not a real company.
+# For a real company, copy it to %LOCALAPPDATA%\tender-watch\profiles\<name>.yaml
+# (outside the repository) and set "profile: <name>" in settings.yaml there.
+
+profile_version: 1
+
+company:
+  name: Demo Servicios Digitales, S.L.
+  # Free text: the model reads it to judge fit. Be specific about what you do
+  # and what you do not do.
+  description: >
+    Software development and IT consulting for public administrations: custom
+    web applications, citizen portals, systems integration, application
+    maintenance, and cybersecurity audits under the National Security Scheme
+    (ENS). 25 people, based in Madrid. We do not sell hardware, licences or
+    telecom services, and we do not do on-site support outside Madrid.
+  employees: 25
+  headquarters_nuts: ES300      # Comunidad de Madrid
+
+# Hard filters, applied in code before the model sees anything.
+filters:
+  cpv_include:                  # prefixes: 722 matches 72200000, 72212000...
+    - "722"                     # software programming and consultancy
+    - "7226"                    # software-related services
+    - "723"                     # data services
+    - "725"                     # computer-related services
+    - "7215"                    # computer audit
+  cpv_exclude:
+    - "302"                     # computer equipment (hardware)
+    - "48"                      # software packages (licences)
+  regions_nuts:                 # where the contract is performed; ES = all Spain
+    - ES
+  budget_eur:
+    min: 30000
+    max: 1500000
+  min_days_to_deadline: 7       # less than this is not enough time to bid
+  procedures:                   # PLACSP/TED procedure types accepted
+    - open
+    - open_simplified
+    - restricted
+
+# What the company can prove. Used from v0.2 to check tender requirements.
+solvency:
+  annual_turnover_eur:          # last three closed years
+    2023: 2100000
+    2024: 2400000
+    2025: 2650000
+  largest_similar_contract_eur: 480000
+  certifications:
+    - ISO 9001
+    - ISO/IEC 27001
+    - ENS categoría MEDIA
+  classification:               # clasificación empresarial
+    - group: V
+      subgroup: 2
+      category: 2

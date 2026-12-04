@@ -1,0 +1,278 @@
+{
+ "_note": "Demo data for tender-watch: real TED notices (Publications Office of the EU, CC BY 4.0), trimmed.",
+ "notices": [
+  {
+   "place-of-performance": [
+    "ES431",
+    "ESP",
+    "ES431",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "publication-number": "756468-2026",
+   "classification-cpv": [
+    "72000000",
+    "72220000",
+    "72240000",
+    "72000000",
+    "72220000",
+    "72240000"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Alcaldia del Ayuntamiento de Don Benito"
+    ]
+   },
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/756468-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/756468-2026"
+    }
+   },
+   "notice-title": {
+    "spa": "España – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL).",
+    "eng": "Spain – IT services: consulting, software development, Internet and support – Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   }
+  },
+  {
+   "place-of-performance": [
+    "ES709",
+    "ESP"
+   ],
+   "publication-number": "756601-2026",
+   "classification-cpv": [
+    "64200000",
+    "32500000",
+    "48730000",
+    "50330000",
+    "72253000",
+    "64200000",
+    "32500000",
+    "48730000",
+    "50330000",
+    "72253000"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Consejo de Administración de Metropolitano de Tenerife, S.A."
+    ]
+   },
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/756601-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/756601-2026"
+    }
+   },
+   "notice-title": {
+    "spa": "España – Servicios de telecomunicaciones – Suministro, instalación, configuración, puesta en marcha, gestión y mantenimiento de todos los elementos que constituyen los servicios de telecomunicaciones de la entidad Metropolitano de Tenerife S.A.",
+    "eng": "Spain – Telecommunications services – Suministro, instalación, configuración, puesta en marcha, gestión y mantenimiento de todos los elementos que constituyen los servicios de telecomunicaciones de la entidad Metropolitano de Tenerife S.A."
+   }
+  },
+  {
+   "place-of-performance": [
+    "ES211",
+    "ESP",
+    "ES211",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "publication-number": "756873-2026",
+   "classification-cpv": [
+    "72224000",
+    "79315000",
+    "72224000",
+    "79315000"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Gobierno Vasco - Economía, Trabajo y Empleo"
+    ]
+   },
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/756873-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/756873-2026"
+    }
+   },
+   "notice-title": {
+    "spa": "España – Servicios de consultoría en gestión de proyectos – Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi",
+    "eng": "Spain – Project management consultancy services – Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi"
+   }
+  },
+  {
+   "place-of-performance": [
+    "ES243",
+    "ESP",
+    "ES243",
+    "ES243",
+    "ESP",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-11+01:00",
+    "2026-12-11+01:00"
+   ],
+   "publication-number": "757070-2026",
+   "classification-cpv": [
+    "72212900",
+    "72212900",
+    "72212900"
+   ],
+   "estimated-value-lot": [
+    "368925.07",
+    "240640"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Gerencia de MAZ Mútua de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social nº 11"
+    ]
+   },
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757070-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/757070-2026"
+    }
+   },
+   "notice-title": {
+    "spa": "España – Servicios de desarrollo de software y sistemas informáticos diversos – Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11",
+    "eng": "Spain – Miscellaneous software development services and computer systems – Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11"
+   }
+  },
+  {
+   "place-of-performance": [
+    "ES523",
+    "ESP",
+    "ES523",
+    "ES523",
+    "ESP",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-11-30+01:00",
+    "2026-11-30+01:00"
+   ],
+   "publication-number": "757164-2026",
+   "classification-cpv": [
+    "72150000",
+    "72224000",
+    "72150000",
+    "72150000",
+    "72224000",
+    "72224000"
+   ],
+   "estimated-value-lot": [
+    "200235.2",
+    "83382.4"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Rectorado de la Universitat Politècnica de València"
+    ]
+   },
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757164-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/757164-2026"
+    }
+   },
+   "notice-title": {
+    "spa": "España – Servicios de consultoría en auditoría informática y en equipo informático – Contratación de servicios para el seguimiento y adecuación al reglamento de protección de datos (UE) 2016/679 (RGPD), Ley orgánica 3/2018 (LOPDGDD) y designación externa del delegado de protección de datos, así como el mantenimiento y mejora continua del esquema nacional de seguridad y servicios extraordinarios por precios unitarios.",
+    "eng": "Spain – Computer audit consultancy and hardware consultancy services – Contratación de servicios para el seguimiento y adecuación al reglamento de protección de datos (UE) 2016/679 (RGPD), Ley orgánica 3/2018 (LOPDGDD) y designación externa del delegado de protección de datos, así como el mantenimiento y mejora continua del esquema nacional de seguridad y servicios extraordinarios por precios unitarios."
+   }
+  },
+  {
+   "place-of-performance": [
+    "ES618",
+    "ESP",
+    "ES618",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-11+01:00"
+   ],
+   "publication-number": "757228-2026",
+   "classification-cpv": [
+    "72300000",
+    "72310000",
+    "72320000",
+    "72330000",
+    "72200000",
+    "72210000",
+    "72220000",
+    "72230000",
+    "72240000",
+    "38221000",
+    "90714100",
+    "72300000",
+    "72310000",
+    "72320000",
+    "72330000",
+    "72200000",
+    "72210000",
+    "72220000",
+    "72230000",
+    "72240000",
+    "38221000",
+    "90714100"
+   ],
+   "estimated-value-lot": [
+    "7693884.23"
+   ],
+   "buyer-name": {
+    "spa": [
+     "JUNTA DE ANDALUCIA"
+    ]
+   },
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757228-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/757228-2026"
+    }
+   },
+   "notice-title": {
+    "spa": "España – Servicios relacionados con datos – CONTRATO DE SERVICIOS DE DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA",
+    "eng": "Spain – Data services – CONTRATO DE SERVICIOS DE DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA"
+   }
+  },
+  {
+   "place-of-performance": [
+    "ES431",
+    "ESP",
+    "ES431",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "publication-number": "757529-2026",
+   "classification-cpv": [
+    "72000000",
+    "72220000",
+    "72240000",
+    "72000000",
+    "72220000",
+    "72240000"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Alcaldia del Ayuntamiento de Don Benito"
+    ]
+   },
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757529-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/757529-2026"
+    }
+   },
+   "notice-title": {
+    "spa": "España – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Evolución y mejora del Portal GIS del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL).",
+    "eng": "Spain – IT services: consulting, software development, Internet and support – Evolución y mejora del Portal GIS del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   }
+  }
+ ],
+ "totalNoticeCount": 7
+}

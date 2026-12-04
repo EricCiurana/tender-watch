@@ -1,0 +1,22 @@
+# Built-in defaults. The user's settings.yaml overrides any of these values.
+
+settings_version: 1
+
+# Which profile to watch for: profiles/<name>.yaml in the agent's home folder
+profile: example
+
+# Language of the report and the tracking list
+report_language: es
+
+sources:
+  placsp:
+    enabled: true
+    max_pages: 20        # 500 entries each; a normal day needs a few
+  ted:
+    enabled: true
+
+# On the first run, look this many days back
+first_run_days: 2
+
+# Warn in the report when a source has not been updated for this many hours
+stale_after_hours: 36

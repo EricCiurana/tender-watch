@@ -1,0 +1,209 @@
+"""Spain's Plataforma de Contratación del Sector Público (PLACSP), open data.
+
+The feed is Atom with CODICE extensions. The first page holds the newest
+changes (up to 500 entries); rel="next" leads to older ones. A tender appears
+again each time it changes, always with the same entry id.
+"""
+
+from __future__ import annotations
+
+import os
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from . import http
+from .config import DEMO_DIR, demo_mode
+
+FEED_URL = "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
+
+A = "{http://www.w3.org/2005/Atom}"
+CAC = "{urn:dgpe:names:draft:codice:schema:xsd:CommonAggregateComponents-2}"
+CBC = "{urn:dgpe:names:draft:codice:schema:xsd:CommonBasicComponents-2}"
+EXT = "{urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonAggregateComponents-2}"
+EXTB = "{urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonBasicComponents-2}"
+
+STATUS = {
+    "PRE": "prior_notice", "PUB": "open", "EV": "evaluation",
+    "ADJ": "awarded", "RES": "resolved", "ANUL": "cancelled",
+}
+# SyndicationTenderingProcessCode. Codes not listed here pass the filters with
+# a warning rather than being dropped (see docs/DECISIONS.md).
+PROCEDURE = {
+    "1": "open", "2": "restricted", "3": "negotiated_with_publicity",
+    "4": "negotiated_without_publicity", "5": "competitive_dialogue",
+    "9": "open_simplified", "100": "internal_rules",
+}
+CONTRACT_TYPE = {"1": "supplies", "2": "services", "3": "works"}
+
+
+def _fixture_pages() -> list[Path] | None:
+    folder = os.environ.get("TW_FIXTURES_DIR") or (str(DEMO_DIR) if demo_mode() else None)
+    if folder is None:
+        return None
+    return sorted(Path(folder).glob("placsp*.atom"))
+
+
+def fetch(since: str | None, max_pages: int) -> dict[str, Any]:
+    """Entries updated after `since` (ISO timestamp), newest first.
+
+    Returns {"entries", "feed_updated", "pages", "truncated", "newest"}.
+    """
+    fixture_pages = _fixture_pages()
+    url: str | None = FEED_URL
+    entries: list[dict[str, Any]] = []
+    feed_updated = None
+    pages = 0
+    truncated = False
+
+    while url:
+        if fixture_pages is not None:
+            if pages >= len(fixture_pages):
+                break
+            xml = fixture_pages[pages].read_bytes()
+        else:
+            xml = http.get(url)
+        pages += 1
+        root = ET.fromstring(xml)
+        if feed_updated is None:
+            feed_updated = root.findtext(A + "updated")
+
+        page_entries = [parse_entry(e) for e in root.findall(A + "entry")]
+        new = [e for e in page_entries if since is None or _after(e["updated"], since)]
+        entries.extend(new)
+        if since is None or len(new) < len(page_entries):
+            break  # reached what we already processed (or a first run: one page)
+
+        next_link = next((l.get("href") for l in root.findall(A + "link") if l.get("rel") == "next"), None)
+        if next_link and fixture_pages is None:
+            http.check_host(next_link)
+        url = next_link
+        if pages >= max_pages and url:
+            truncated = True
+            break
+
+    newest = max((e["updated"] for e in entries), key=_parse_time, default=since)
+    return {"entries": entries, "feed_updated": feed_updated, "pages": pages, "truncated": truncated, "newest": newest}
+
+
+def _parse_time(value: str) -> datetime:
+    return datetime.fromisoformat(value)
+
+
+def _after(value: str | None, since: str) -> bool:
+    # Compare instants, not strings: the offset changes between +01:00 and +02:00.
+    return value is not None and _parse_time(value) > _parse_time(since)
+
+
+def _text(el: ET.Element | None, path: str) -> str | None:
+    if el is None:
+        return None
+    value = el.findtext(path)
+    return value.strip() if value and value.strip() else None
+
+
+def _amount(project: ET.Element | None) -> float | None:
+    if project is None:
+        return None
+    budget = project.find(CAC + "BudgetAmount")
+    for tag in ("TaxExclusiveAmount", "EstimatedOverallContractAmount", "TotalAmount"):
+        value = _text(budget, CBC + tag)
+        if value:
+            try:
+                return float(value)
+            except ValueError:
+                pass
+    return None
+
+
+def _unique(values: list[str]) -> list[str]:
+    return list(dict.fromkeys(v for v in values if v))
+
+
+def parse_entry(entry: ET.Element) -> dict[str, Any]:
+    folder = entry.find(EXT + "ContractFolderStatus")
+    project = folder.find(CAC + "ProcurementProject") if folder is not None else None
+    process = folder.find(CAC + "TenderingProcess") if folder is not None else None
+    terms = folder.find(CAC + "TenderingTerms") if folder is not None else None
+    party = folder.find(EXT + "LocatedContractingParty") if folder is not None else None
+
+    lots = []
+    for lot in folder.findall(CAC + "ProcurementProjectLot") if folder is not None else []:
+        lot_project = lot.find(CAC + "ProcurementProject")
+        lots.append({
+            "id": _text(lot, CBC + "ID"),
+            "title": _text(lot_project, CBC + "Name"),
+            "budget_eur": _amount(lot_project),
+            "cpvs": _unique([c.text for c in lot_project.iter(CBC + "ItemClassificationCode")]) if lot_project is not None else [],
+        })
+
+    cpvs = _unique([c.text for c in project.iter(CBC + "ItemClassificationCode")] if project is not None else [])
+    cpvs = _unique(cpvs + [c for lot in lots for c in lot["cpvs"]])
+    # Places of performance only, not the addresses of buyers or winners:
+    nuts = _unique([loc.findtext(CBC + "CountrySubentityCode") for loc in folder.iter(CAC + "RealizedLocation")]) if folder is not None else []
+    places = _unique([loc.findtext(CBC + "CountrySubentity") for loc in folder.iter(CAC + "RealizedLocation")]) if folder is not None else []
+
+    deadline_el = process.find(CAC + "TenderSubmissionDeadlinePeriod") if process is not None else None
+    deadline_date = _text(deadline_el, CBC + "EndDate")
+    deadline_time = _text(deadline_el, CBC + "EndTime")
+
+    solvency = []
+    request = terms.find(CAC + "TendererQualificationRequest") if terms is not None else None
+    if request is not None:
+        for kind, tag in (("technical", "TechnicalEvaluationCriteria"), ("financial", "FinancialEvaluationCriteria")):
+            for crit in request.findall(CAC + tag):
+                threshold = _text(crit, CBC + "ThresholdQuantity")
+                solvency.append({
+                    "kind": kind,
+                    "code": _text(crit, CBC + "EvaluationCriteriaTypeCode"),
+                    "description": _text(crit, CBC + "Description"),
+                    "threshold": float(threshold) if threshold else None,
+                })
+        requirements = [_text(r, CBC + "Description") for r in request.findall(CAC + "SpecificTendererRequirement")]
+    else:
+        requirements = []
+
+    awarding = []
+    for crit in terms.iter(CAC + "AwardingCriteria") if terms is not None else []:
+        weight = _text(crit, CBC + "WeightNumeric")
+        awarding.append({
+            "description": _text(crit, CBC + "Description"),
+            "type": _text(crit, CBC + "AwardingCriteriaTypeCode"),  # OBJ: formula, SUBJ: judgement
+            "weight": float(weight) if weight else None,
+        })
+
+    documents = []
+    for kind, tag in (("legal", "LegalDocumentReference"), ("technical", "TechnicalDocumentReference"),
+                      ("additional", "AdditionalDocumentReference")):
+        for doc in folder.findall(CAC + tag) if folder is not None else []:
+            documents.append({"kind": kind, "name": _text(doc, CBC + "ID"), "url": _text(doc, f".//{CBC}URI")})
+
+    procedure_code = _text(process, CBC + "ProcedureCode")
+    entry_id = (entry.findtext(A + "id") or "").rstrip("/").rsplit("/", 1)[-1]
+    link = entry.find(A + "link")
+    status_code = _text(folder, EXTB + "ContractFolderStatusCode")
+
+    return {
+        "id": f"PLACSP-{entry_id}",
+        "source": "PLACSP",
+        "url": link.get("href") if link is not None else None,
+        "updated": entry.findtext(A + "updated"),
+        "file_reference": _text(folder, CBC + "ContractFolderID"),
+        "status": STATUS.get(status_code or "", f"unknown:{status_code}"),
+        "title": _text(project, CBC + "Name") or entry.findtext(A + "title"),
+        "buyer": _text(party, f"{CAC}Party/{CAC}PartyName/{CBC}Name"),
+        "contract_type": CONTRACT_TYPE.get(_text(project, CBC + "TypeCode") or "", "other"),
+        "budget_eur": _amount(project),
+        "cpvs": cpvs,
+        "nuts": nuts,
+        "places": places,
+        "lots": lots,
+        "deadline": f"{deadline_date} {deadline_time[:5]}" if deadline_date and deadline_time else deadline_date,
+        "procedure": PROCEDURE.get(procedure_code or "", f"unknown:{procedure_code}"),
+        "over_eu_threshold": _text(process, CBC + "OverThresholdIndicator") == "true",
+        "solvency_criteria": solvency,
+        "requirements": [r for r in requirements if r],
+        "awarding_criteria": awarding,
+        "documents": documents,
+    }
