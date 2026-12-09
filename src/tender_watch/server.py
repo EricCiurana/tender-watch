@@ -119,9 +119,12 @@ def find_new_tenders() -> dict[str, Any]:
 
     if settings["sources"]["placsp"]["enabled"]:
         try:
-            res = placsp.fetch(st["cursors"].get("placsp"), settings["sources"]["placsp"]["max_pages"])
+            res = placsp.fetch(st["cursors"].get("placsp"), settings["sources"]["placsp"]["max_pages"],
+                               st["cursors"].get("placsp_backlog"), st["cursors"].get("placsp_read_after_gap"))
             placsp_entries = res["entries"]
             cursors["placsp"] = res["newest"]
+            cursors["placsp_backlog"] = res["backlog"]
+            cursors["placsp_read_after_gap"] = res["read_after_gap"]
             age_hours = None
             if res["feed_updated"]:
                 updated = datetime.fromisoformat(res["feed_updated"])
@@ -132,7 +135,9 @@ def find_new_tenders() -> dict[str, Any]:
             stale = age_hours is not None and age_hours > settings["stale_after_hours"]
             sources.append(_source_status(
                 "PLACSP", True, feed_updated=res["feed_updated"], hours_since_update=age_hours,
-                stale=stale, pages_read=res["pages"], entries_read=len(placsp_entries), truncated=res["truncated"],
+                stale=stale, pages_read=res["pages"] + res["backlog_pages"], entries_read=len(placsp_entries),
+                # More changes than one run reads: the older ones come in the next runs.
+                catching_up=bool(res["backlog"]),
             ))
         except SourceError as exc:
             sources.append(_source_status("PLACSP", False, error=str(exc)))

@@ -46,46 +46,97 @@ def _fixture_pages() -> list[Path] | None:
     return sorted(Path(folder).glob("placsp*.atom"))
 
 
-def fetch(since: str | None, max_pages: int) -> dict[str, Any]:
-    """Entries updated after `since` (ISO timestamp), newest first.
-
-    Returns {"entries", "feed_updated", "pages", "truncated", "newest"}.
-    """
-    fixture_pages = _fixture_pages()
-    url: str | None = FEED_URL
+def _read(url: str, until: str | None, budget: int,
+          fixture_pages: list[Path] | None) -> tuple[list[dict[str, Any]], int, str | None, str | None]:
+    """Reads pages from `url` towards older ones, keeping entries updated after
+    `until`. Stops at the first page that reaches `until` (on a first run, after
+    one page), at the last page, or when `budget` pages are used.
+    Returns (entries, pages used, where to resume if the budget ran out, feed date)."""
     entries: list[dict[str, Any]] = []
     feed_updated = None
     pages = 0
-    truncated = False
-
-    while url:
+    current: str | None = url
+    while current and pages < budget:
         if fixture_pages is not None:
             if pages >= len(fixture_pages):
-                break
+                return entries, pages, None, feed_updated
             xml = fixture_pages[pages].read_bytes()
         else:
-            xml = http.get(url)
+            xml = http.get(current)
         pages += 1
         root = ET.fromstring(xml)
         if feed_updated is None:
             feed_updated = root.findtext(A + "updated")
-
         page_entries = [parse_entry(e) for e in root.findall(A + "entry")]
-        new = [e for e in page_entries if since is None or _after(e["updated"], since)]
+        new = [e for e in page_entries if until is None or _after(e["updated"], until)]
         entries.extend(new)
-        if since is None or len(new) < len(page_entries):
-            break  # reached what we already processed (or a first run: one page)
+        if until is None or len(new) < len(page_entries):
+            return entries, pages, None, feed_updated  # reached what was already read
+        if fixture_pages is not None:
+            continue  # the demo's pages are read in order
+        current = next((l.get("href") for l in root.findall(A + "link") if l.get("rel") == "next"), None)
+        if current:
+            http.check_host(current)
+    # Out of pages: resume here next time (the demo never needs to).
+    return entries, pages, (current if fixture_pages is None else None), feed_updated
 
-        next_link = next((l.get("href") for l in root.findall(A + "link") if l.get("rel") == "next"), None)
-        if next_link and fixture_pages is None:
-            http.check_host(next_link)
-        url = next_link
-        if pages >= max_pages and url:
-            truncated = True
-            break
 
+def fetch(since: str | None, max_pages: int, backlog: list[dict[str, str]] | None = None,
+          read_after_gap: dict[str, str] | None = None) -> dict[str, Any]:
+    """Entries updated after `since` (ISO timestamp), newest first.
+
+    When there are more new pages than `max_pages` (PLACSP was down and then
+    published days of changes at once), nothing is lost: the rest is a "backlog",
+    {"url": the page to resume from, "until": the old cursor}, read in the next
+    runs with the pages left after the newest changes. Backlog entries are older
+    than what was already read, so an entry is skipped if a newer version of the
+    same tender was read after the gap (`read_after_gap`: id -> updated).
+
+    Returns {"entries", "feed_updated", "pages", "truncated", "newest",
+    "backlog", "read_after_gap", "backlog_pages"}.
+    """
+    fixture_pages = _fixture_pages()
+    entries, pages, resume, feed_updated = _read(FEED_URL, since, max_pages, fixture_pages)
     newest = max((e["updated"] for e in entries), key=_parse_time, default=since)
-    return {"entries": entries, "feed_updated": feed_updated, "pages": pages, "truncated": truncated, "newest": newest}
+
+    pending = [{"url": resume, "until": since}] if resume and since else []
+    pending += list(backlog or [])
+    if not pending:
+        return {"entries": entries, "feed_updated": feed_updated, "pages": pages, "truncated": False,
+                "newest": newest, "backlog": [], "read_after_gap": {}, "backlog_pages": 0}
+
+    after_gap = dict(read_after_gap or {})
+
+    def remember(e: dict[str, Any]) -> None:
+        if e["id"] not in after_gap or _after(e["updated"], after_gap[e["id"]]):
+            after_gap[e["id"]] = e["updated"]
+
+    for e in entries:
+        remember(e)
+    # The newest gap first: it was just found, and older gaps wait their turn.
+    left = []
+    backlog_pages = 0
+    for i, gap in enumerate(pending):
+        if resume and i == 0:
+            left.append(gap)  # found in this run: start on it next time
+            continue
+        budget = max_pages - pages - backlog_pages
+        if budget <= 0:
+            left.append(gap)
+            continue
+        older, used, again, _ = _read(gap["url"], gap["until"], budget, None)
+        backlog_pages += used
+        for e in older:
+            known = after_gap.get(e["id"])
+            if known is not None and not _after(e["updated"], known):
+                continue  # a newer version of this tender was already read
+            entries.append(e)
+            remember(e)
+        if again:
+            left.append({"url": again, "until": gap["until"]})
+    return {"entries": entries, "feed_updated": feed_updated, "pages": pages, "truncated": bool(left),
+            "newest": newest, "backlog": left, "read_after_gap": after_gap if left else {},
+            "backlog_pages": backlog_pages}
 
 
 def _parse_time(value: str) -> datetime:

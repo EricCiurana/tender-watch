@@ -67,8 +67,11 @@ def _fixture() -> Path | None:
     return path if path.exists() else None
 
 
-def search(query: str, limit: int = LIMIT) -> dict[str, Any]:
-    return http.post_json(SEARCH_URL, {"query": query, "fields": FIELDS, "limit": limit})
+MAX_PAGES = 4  # 1,000 notices: far more than a few days of Spanish IT tenders
+
+
+def search(query: str, limit: int = LIMIT, page: int = 1) -> dict[str, Any]:
+    return http.post_json(SEARCH_URL, {"query": query, "fields": FIELDS, "limit": limit, "page": page})
 
 
 def fetch(cpv_prefixes: list[str], since: date) -> dict[str, Any]:
@@ -78,8 +81,20 @@ def fetch(cpv_prefixes: list[str], since: date) -> dict[str, Any]:
         data = json.loads(fixture.read_text(encoding="utf-8"))
     else:
         data = search(query)
-    notices = data.get("notices", [])
+    notices = list(data.get("notices", []))
     total = data.get("totalNoticeCount", len(notices))
+    page = 1
+    # After some days without running there can be more than one page.
+    while fixture is None and len(notices) < total and page < MAX_PAGES:
+        page += 1
+        try:
+            more = search(query, page=page).get("notices", [])
+        except http.SourceError:
+            break  # keep what was read; the output says it is incomplete
+        if not more:
+            break
+        have = {n.get("publication-number") for n in notices}
+        notices.extend(n for n in more if n.get("publication-number") not in have)
     return {
         "entries": [parse_notice(n) for n in notices],
         "total": total,

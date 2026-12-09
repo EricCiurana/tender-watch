@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] — 2026-12-09
+
+### Fixed
+- PLACSP after an outage: when it publishes more changes at once than one run
+  reads, the older ones are no longer lost. They are kept as a backlog and read
+  in the next runs; the report says PLACSP is catching up.
+- TED: more than 250 results (after some days without running) are read in up
+  to four pages instead of being cut.
+
 ## [0.2.0] — 2026-12-04
 
 ### Added

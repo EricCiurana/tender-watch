@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tender-watch"
-version = "0.2.0"
+version = "0.2.1"
 description = "An AI agent that finds public tenders that fit a company and keeps a tracking list."
 readme = "README.md"
 requires-python = ">=3.11"

@@ -128,3 +128,16 @@ TED often publishes days after PLACSP, the state remembers the PLACSP tenders in
 the profile's CPV codes (link, deadline, buyer, title) until a week after their
 deadline: a TED copy that arrives later is still recognised. The
 output lists each duplicate and whether the match was exact or likely.
+
+## 017 — PLACSP outages: catch up, do not skip
+
+In December 2026 PLACSP's feed stopped for more than a week, and this has
+happened before. When it comes back it may publish days of changes at once:
+more pages than one run reads (`max_pages`). 0.2.0 then moved the cursor to the
+newest change and the older pages were never read. Now the page where reading
+stopped is kept as a backlog, with the old cursor, and the next runs read it with
+the pages left after the newest changes, until the gap is closed. As backlog
+entries are older than what was already read, an entry is skipped if a newer
+version of the same tender was already read after the gap. The report says when
+PLACSP is catching up. TED, which can also have more results than one page after
+some days without running, now reads up to four pages (1,000 notices).

@@ -69,6 +69,9 @@ Tests run offline on the packaged demo data and fail if anything touches the net
   both sources. When TED links to the PLACSP tender, the match is exact;
   otherwise it is matched by buyer, deadline and title, which can occasionally
   miss one.
+- PLACSP's open data sometimes stops updating for days. The report warns when
+  it is out of date, and when it comes back the agent catches up over the next
+  runs without losing changes.
 - TED gives the estimated value (with extensions and options), not the budget
   without VAT, and its solvency criteria have no thresholds: those are in the
   tender documents. The report says so.
