@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from . import http
+from .dedup import placsp_link_id
 from .config import DEMO_DIR, demo_mode
 
 FEED_URL = "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
@@ -117,6 +118,13 @@ def _amount(project: ET.Element | None) -> float | None:
     return None
 
 
+def _float(value: str | None) -> float | None:
+    try:
+        return float(value) if value else None
+    except ValueError:
+        return None
+
+
 def _unique(values: list[str]) -> list[str]:
     return list(dict.fromkeys(v for v in values if v))
 
@@ -188,6 +196,7 @@ def parse_entry(entry: ET.Element) -> dict[str, Any]:
         "id": f"PLACSP-{entry_id}",
         "source": "PLACSP",
         "url": link.get("href") if link is not None else None,
+        "placsp_link_id": placsp_link_id(link.get("href") if link is not None else None),
         "updated": entry.findtext(A + "updated"),
         "file_reference": _text(folder, CBC + "ContractFolderID"),
         "status": STATUS.get(status_code or "", f"unknown:{status_code}"),
@@ -195,6 +204,8 @@ def parse_entry(entry: ET.Element) -> dict[str, Any]:
         "buyer": _text(party, f"{CAC}Party/{CAC}PartyName/{CBC}Name"),
         "contract_type": CONTRACT_TYPE.get(_text(project, CBC + "TypeCode") or "", "other"),
         "budget_eur": _amount(project),
+        "estimated_value_eur": _float(_text(project.find(CAC + "BudgetAmount") if project is not None else None,
+                                            CBC + "EstimatedOverallContractAmount")),
         "cpvs": cpvs,
         "nuts": nuts,
         "places": places,

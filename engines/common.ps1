@@ -7,3 +7,9 @@ $AllTools = @('get_profile', 'find_new_tenders', 'record_assessment', 'get_track
 function Get-Workspace([bool]$Demo) {
     Join-Path $AgentHome $(if ($Demo) { 'workspace-demo' } else { 'workspace' })
 }
+
+# The demo is a fixed snapshot: each demo run starts from scratch.
+function Reset-Demo {
+    & $Python -m tender_watch.demo_reset
+    if ($LASTEXITCODE -ne 0) { throw 'Could not reset the demo.' }
+}

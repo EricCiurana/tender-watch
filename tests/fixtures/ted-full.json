@@ -1,0 +1,448 @@
+{
+ "_source": "TED Search API v3 (api.ted.europa.eu), 2026-12-04. © European Union, CC BY 4.0. Trimmed to Spanish/English titles.",
+ "notices": [
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Ampliación del mantenimiento-garantía..",
+     "Oferta económica..",
+     "Reducción de plazo de ejecución..",
+     "Demostración de una solución similar a la propuesta para este proyecto que demuestre la operatividad real..",
+     "Valoración del documento de memoria técnica general que no superará las 50 páginas sin incluir portada e índice.."
+    ]
+   },
+   "publication-number": "756468-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Certificados de control de calidad expedidos por los institutos o servicios oficiales"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "DAY",
+     "value": "140"
+    }
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AygXW6WRn394zIRvjBVCSw%3D%3D"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-qual-inst"
+   ],
+   "award-criterion-number-lot": [
+    "25",
+    "30",
+    "5",
+    "30",
+    "10"
+   ],
+   "estimated-value-proc": "289010.5",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/756468-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/756468-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/756468-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0000"
+   ],
+   "place-of-performance": [
+    "ES431",
+    "ESP",
+    "ES431",
+    "ESP"
+   ],
+   "title-proc": {
+    "spa": "Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   },
+   "award-criterion-type-lot": [
+    "quality",
+    "price",
+    "quality",
+    "quality",
+    "quality"
+   ],
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "DAY"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "El Ayuntamiento tiene la necesidad de contratar los servicios necesarios para la evolución y mejora de la plataforma de digitalización de servicios municipales existente mediante la incorporación de funcionalidades avanzadas basadas en inteligencia artificial, con el fin de incrementar la eficiencia de la gestión administrativa, mejorar la calidad de los servicios públicos digitales y facilitar una atención más ágil, personalizada y accesible a la ciudadanía. El alcance de las prestaciones comprende el suministro, la configuración, la integración, la implantación en producción, la formación de los usuarios y la garantía-mantenimiento de las soluciones previstas, así como el suministro de las licencias de uso necesarias durante toda la vigencia del contrato."
+    ]
+   },
+   "procedure-type": "open",
+   "deadline-receipt-tender-time-lot": [
+    "14:00:00+01:00"
+   ],
+   "classification-cpv": [
+    "72000000",
+    "72220000",
+    "72240000",
+    "72000000",
+    "72220000",
+    "72240000"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Alcaldia del Ayuntamiento de Don Benito"
+    ]
+   },
+   "notice-title": {
+    "spa": "España – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL).",
+    "eng": "Spain – IT services: consulting, software development, Internet and support – Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   },
+   "title-lot": {
+    "spa": [
+     "Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+    ]
+   },
+   "description-proc": {
+    "spa": "El Ayuntamiento tiene la necesidad de contratar los servicios necesarios para la evolución y mejora de la plataforma de digitalización de servicios municipales existente mediante la incorporación de funcionalidades avanzadas basadas en inteligencia artificial, con el fin de incrementar la eficiencia de la gestión administrativa, mejorar la calidad de los servicios públicos digitales y facilitar una atención más ágil, personalizada y accesible a la ciudadanía. El alcance de las prestaciones comprende el suministro, la configuración, la integración, la implantación en producción, la formación de los usuarios y la garantía-mantenimiento de las soluciones previstas, así como el suministro de las licencias de uso necesarias durante toda la vigencia del contrato."
+   }
+  },
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-11+01:00",
+    "2026-12-11+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Certificaciones Lote 1.",
+     "Equipo de trabajo .",
+     "Oferta económica Lote 1.",
+     "Memoria Técnica.",
+     "Oferta económica Lote 2.",
+     "Memoria Técnica gestión del Servicio."
+    ]
+   },
+   "publication-number": "757070-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Técnicos o unidades técnicas",
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Técnicos o unidades técnicas"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "YEAR",
+     "value": "1"
+    },
+    {
+     "unit": "YEAR",
+     "value": "1"
+    }
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RmE1CWd1tGEaF6cS8TCh%2FA%3D%3D",
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RmE1CWd1tGEaF6cS8TCh%2FA%3D%3D"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-staff-tech-work",
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-staff-tech-work"
+   ],
+   "award-criterion-number-lot": [
+    "10",
+    "10",
+    "30",
+    "50",
+    "90",
+    "10"
+   ],
+   "estimated-value-proc": "609565.07",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/757070-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/757070-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757070-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0001",
+    "LOT-0002"
+   ],
+   "place-of-performance": [
+    "ES243",
+    "ESP",
+    "ES243",
+    "ES243",
+    "ESP",
+    "ESP"
+   ],
+   "title-proc": {
+    "spa": "Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11"
+   },
+   "estimated-value-lot": [
+    "368925.07",
+    "240640"
+   ],
+   "award-criterion-type-lot": [
+    "quality",
+    "quality",
+    "price",
+    "quality",
+    "price",
+    "quality"
+   ],
+   "estimated-value-cur-lot": [
+    "EUR"
+   ],
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "YEAR",
+    "YEAR"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "Lote 1: Servicio de transcripción de consulta médica con inteligencia artificial",
+     "Lote 2: Servicio de provisión de PTUs (Provisioned Throughput Units) y consumo PAYG (Pay-As-You-Go) en Azure OpenAI Service"
+    ]
+   },
+   "procedure-type": "open",
+   "deadline-receipt-tender-time-lot": [
+    "23:59:00+01:00",
+    "23:59:00+01:00"
+   ],
+   "classification-cpv": [
+    "72212900",
+    "72212900",
+    "72212900"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Gerencia de MAZ Mútua de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social nº 11"
+    ]
+   },
+   "notice-title": {
+    "spa": "España – Servicios de desarrollo de software y sistemas informáticos diversos – Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11",
+    "eng": "Spain – Miscellaneous software development services and computer systems – Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11"
+   },
+   "title-lot": {
+    "spa": [
+     "Lote 1: Servicio de transcripción de consulta médica con inteligencia artificial",
+     "Lote 2: Servicio de provisión de PTUs (Provisioned Throughput Units) y consumo PAYG (Pay-As-You-Go) en Azure OpenAI Service"
+    ]
+   },
+   "description-proc": {
+    "spa": "Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11"
+   }
+  },
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-16+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Mejora del equipo de trabajo fijo.",
+     "Oferta económica."
+    ]
+   },
+   "publication-number": "835439-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Cifra anual de negocio",
+     "Trabajos realizados"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "YEAR",
+     "value": "1"
+    }
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vsshgDei%2B53yoM4us5k4vw%3D%3D"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-gen",
+    "slc-abil-ref-services"
+   ],
+   "award-criterion-number-lot": [
+    "60",
+    "40"
+   ],
+   "estimated-value-proc": "11892870",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/835439-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/835439-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/835439-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0000"
+   ],
+   "place-of-performance": [
+    "ES300",
+    "ESP",
+    "ES300",
+    "ESP"
+   ],
+   "title-proc": {
+    "spa": "Servicio de asistencia técnica especializada para el mantenimiento, evolución y transformación de aplicaciones en el ámbito de la Dirección de Operaciones del CCS"
+   },
+   "award-criterion-type-lot": [
+    "quality",
+    "price"
+   ],
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "YEAR"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "De conformidad en lo especificado en la documentación del expediente."
+    ]
+   },
+   "procedure-type": "open",
+   "deadline-receipt-tender-time-lot": [
+    "11:59:00+01:00"
+   ],
+   "classification-cpv": [
+    "72500000",
+    "72200000",
+    "72500000",
+    "72200000"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Consorcio de Compensación de Seguros"
+    ]
+   },
+   "notice-title": {
+    "spa": "España – Servicios informáticos – Servicio de asistencia técnica especializada para el mantenimiento, evolución y transformación de aplicaciones en el ámbito de la Dirección de Operaciones del CCS",
+    "eng": "Spain – Computer-related services – Servicio de asistencia técnica especializada para el mantenimiento, evolución y transformación de aplicaciones en el ámbito de la Dirección de Operaciones del CCS"
+   },
+   "title-lot": {
+    "spa": [
+     "Servicio de asistencia técnica especializada para el mantenimiento, evolución y transformación de aplicaciones en el ámbito de la Dirección de Operaciones del CCS"
+    ]
+   },
+   "description-proc": {
+    "spa": "De conformidad en lo especificado en la documentación del expediente."
+   }
+  },
+  {
+   "place-of-performance": [
+    "anyw",
+    "ES618",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-14+01:00"
+   ],
+   "title-proc": {
+    "spa": "Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l)."
+   },
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Ver PCAP"
+    ]
+   },
+   "publication-number": "845330-2026",
+   "award-criterion-type-lot": [
+    "quality"
+   ],
+   "document-url-lot": [
+    "https://www.ceh.junta-andalucia.es/haciendayadministracionpublica/apl/pdc-front-publico/perfiles-licitaciones/buscador-general"
+   ],
+   "description-lot": {
+    "spa": [
+     "Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l)."
+    ]
+   },
+   "procedure-type": "open",
+   "deadline-receipt-tender-time-lot": [
+    "18:00:00+01:00"
+   ],
+   "classification-cpv": [
+    "72243000",
+    "72243000"
+   ],
+   "buyer-name": {
+    "spa": [
+     "Consejería de Turismo, Justicia, Desregulación y Administración Local"
+    ]
+   },
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/845330-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/845330-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/845330-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "notice-title": {
+    "spa": "España – Servicios de programación – Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l).",
+    "eng": "Spain – Programming services – Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l)."
+   },
+   "title-lot": {
+    "spa": [
+     "Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l)."
+    ]
+   },
+   "description-proc": {
+    "spa": "Servicio de mejora, actualización, integración e implantación del catálogo electrónico de procedimientos de la Administración Local (cep@l)."
+   }
+  }
+ ],
+ "totalNoticeCount": 4,
+ "timedOut": false
+}

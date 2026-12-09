@@ -66,8 +66,8 @@ silently could hide a real opportunity; one extra card costs a minute.
 ## 010 — TED: filter what we can verify
 
 The TED query only uses fields checked against the live API. Award and other
-notices are recognised because they have no tender deadline, not by a notice
-type field that was not verified. The query searches from the last run, one day
+notices are recognised because they have no tender deadline (and, since 0.2, by
+their `can-*` notice type, now verified). The query searches from the last run, one day
 back, and relies on the list of tenders already reported to avoid repeats.
 
 ## 011 — The same tender in two sources
@@ -91,3 +91,40 @@ Only those with some fit go to the tracking list, which stays useful for the
 team. Candidates the model failed to assess go in as "not assessed", so nothing
 is lost.
 
+
+## 014 — The full TED notice comes from the Search API, not from the XML
+
+The plan for 0.2 was to download each notice's eForms XML. The link TED gives
+(`ted.europa.eu/en/notice/{number}/xml`) answers any automated client, even one
+that identifies as a browser, with "202 Accepted" and an empty body: the website
+is protected against bots. Scraping around that would be fragile and against the
+site's intent. The Search API, which is meant for programs, accepts about 1,850
+fields, including the eForms ones. So the same single call now also asks for the
+procedure type, estimated value, lots, description, selection and awarding
+criteria, document links and duration. One request a day, no extra hosts.
+
+What TED does not give: solvency thresholds (they are in the tender documents)
+and the link between each awarding criterion and its lot (the lists are flat
+across lots). The report says so instead of guessing.
+
+## 015 — Estimated value is not the budget
+
+PLACSP gives the budget without VAT; TED gives the estimated value, which also
+counts extensions and options, so it is at least the budget, and often several
+times it. 0.1 put the sum of TED's lot values in the budget column, which was
+wrong. Now TED's figure is kept as `estimated_value_eur` and the filter uses it
+only where the answer is certain: below the profile's minimum, the budget is
+below too, so the tender is discarded. Above the maximum, the budget may still
+fit, so the tender passes with a warning and the model judges it.
+
+## 016 — Exact duplicates first
+
+Many Spanish TED notices link to their tender documents on PLACSP, with the same
+`idEvl` as the PLACSP entry. When that link is there, the match is exact and the
+heuristic of 011 is not needed. TED copies are also compared with every PLACSP
+tender read in the run, not only with the ones that passed the filters, so a
+PLACSP tender discarded for its budget does not come back through TED. And as
+TED often publishes days after PLACSP, the state remembers the PLACSP tenders in
+the profile's CPV codes (link, deadline, buyer, title) until a week after their
+deadline: a TED copy that arrives later is still recognised. The
+output lists each duplicate and whether the match was exact or likely.

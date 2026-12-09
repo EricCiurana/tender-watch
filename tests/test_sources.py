@@ -59,11 +59,81 @@ def test_ted_notice_parsing():
     t = ted.parse_notice(n)
     assert t["title"] == "Portal de empleo"
     assert t["deadline"] == "2026-12-09"  # the earliest lot deadline
-    assert t["budget_eur"] == 300.3
+    assert t["budget_eur"] is None  # TED gives the estimated value, not the budget
+    assert t["estimated_value_eur"] == 300.3
     assert t["cpvs"] == ["72200000"]
     assert t["nuts"] == ["ES300"]
     assert t["status"] == "open"
     assert ted.parse_notice({**n, "deadline-receipt-tender-date-lot": None})["status"] == "not_a_call_for_tenders"
+
+
+def full_notice(pub):
+    import json
+    from pathlib import Path
+    data = json.loads((Path(__file__).parent / "fixtures" / "ted-full.json").read_text(encoding="utf-8"))
+    return next(ted.parse_notice(n) for n in data["notices"] if n["publication-number"] == pub)
+
+
+def test_ted_full_notice_single_lot():
+    t = full_notice("756468-2026")
+    assert t["title"].startswith("Digitalización a través de Inteligencia Artificial")
+    assert t["description"].startswith("El Ayuntamiento tiene la necesidad")
+    assert t["notice_type"] == "cn-standard" and t["status"] == "open"
+    assert t["procedure"] == "open"
+    assert t["deadline"] == "2026-12-09 14:00"
+    assert t["estimated_value_eur"] == 289010.5 and t["budget_eur"] is None
+    assert t["lots"] == []
+    assert t["duration"] == ["140 days"]
+    assert [(s["kind"], s["code"]) for s in t["solvency_criteria"]] == [
+        ("financial", "slc-stand-to-gen"), ("technical", "slc-abil-ref-services"), ("technical", "slc-abil-qual-inst")]
+    assert [a["weight"] for a in t["awarding_criteria"]] == [25, 30, 5, 30, 10]
+    assert {a["type"] for a in t["awarding_criteria"]} == {"quality", "price"}
+    assert t["placsp_link_id"] == "AygXW6WRn394zIRvjBVCSw=="
+    assert {d["kind"] for d in t["documents"]} == {"tender_documents", "notice_pdf"}
+
+
+def test_ted_full_notice_with_lots():
+    t = full_notice("757070-2026")
+    assert [(lot["id"], lot["estimated_value_eur"]) for lot in t["lots"]] == [("LOT-0001", 368925.07), ("LOT-0002", 240640.0)]
+    assert t["lots"][0]["title"].startswith("Lote 1:")
+    assert t["estimated_value_eur"] == 609565.07
+    assert t["deadline"] == "2026-12-11 23:59"
+    assert len(t["solvency_criteria"]) == 3  # repeated for each lot in TED
+    assert len(t["awarding_criteria"]) == 6
+    assert t["duration"] == ["1 year"]
+
+
+def test_ted_full_notice_anywhere_and_no_value():
+    t = full_notice("845330-2026")
+    assert t["nuts"] == ["ES618"] and t["places"] == ["anywhere"]
+    assert t["estimated_value_eur"] is None
+    assert t["placsp_link_id"] is None  # its documents are on a regional platform
+    assert t["awarding_criteria"] == [{"description": "Ver PCAP", "type": "quality", "weight": None, "weight_kind": None}]
+
+
+def test_ted_unknown_procedure_and_award_notices():
+    t = full_notice("756468-2026")
+    assert t["procedure"] == "open"
+    from tender_watch import ted as ted_module
+    raw = {"publication-number": "2-2026", "procedure-type": "innovation", "notice-type": "can-standard",
+           "deadline-receipt-tender-date-lot": ["2026-12-20+01:00"]}
+    other = ted_module.parse_notice(raw)
+    assert other["procedure"] == "unknown:innovation"
+    assert other["status"] == "not_a_call_for_tenders"
+
+
+def test_ted_value_in_another_currency_is_not_used():
+    raw = {"publication-number": "3-2026", "estimated-value-proc": "1000", "estimated-value-cur-proc": "USD"}
+    assert ted.parse_notice(raw)["estimated_value_eur"] is None
+
+
+def test_placsp_link_id():
+    from tender_watch import dedup
+    url = "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RmE1CWd1tGEaF6cS8TCh%2FA%3D%3D"
+    assert dedup.placsp_link_id(url) == "RmE1CWd1tGEaF6cS8TCh/A=="
+    assert dedup.placsp_link_id(url.replace("contrataciondelestado.es", "evil.example")) is None
+    assert dedup.placsp_link_id(None) is None
+    assert entries()["PLACSP-21026789"]["placsp_link_id"]
 
 
 @pytest.mark.parametrize("url", ["https://evil.example/x", "http://contrataciondelestado.es/x", "https://contrataciondelestado.es.evil.example/"])

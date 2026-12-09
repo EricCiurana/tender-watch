@@ -44,16 +44,27 @@ def check(t: dict[str, Any], profile: dict[str, Any], today: date) -> tuple[str 
         warnings.append("place_unknown")
 
     budget = f.get("budget_eur") or {}
+    lo, hi = budget.get("min", 0), budget.get("max")
     amount = t.get("budget_eur")
-    if amount is None:
-        warnings.append("budget_unknown")
-    else:
+    estimate = t.get("estimated_value_eur")
+    if amount is not None:
         lot_amounts = [lot["budget_eur"] for lot in t.get("lots", []) if lot.get("budget_eur")]
         # A tender with lots fits if the whole or any single lot is within range.
         candidates = [amount] + lot_amounts
-        lo, hi = budget.get("min", 0), budget.get("max")
         if not any(a >= lo and (hi is None or a <= hi) for a in candidates):
             return "budget", warnings
+    elif estimate is not None:
+        # Only the estimated value is known (TED). It includes extensions and
+        # options, so it is at least the budget: below the minimum is certain,
+        # above the maximum is not (the budget itself may still be in range).
+        if estimate < lo:
+            return "budget", warnings
+        lot_estimates = [lot["estimated_value_eur"] for lot in t.get("lots", []) if lot.get("estimated_value_eur")]
+        if hi is not None and all(e > hi for e in [estimate] + lot_estimates):
+            warnings.append("estimated_value_over_max")
+        warnings.append("budget_is_estimated_value")
+    else:
+        warnings.append("budget_unknown")
 
     accepted = set(f.get("procedures") or [])
     procedure = t.get("procedure")

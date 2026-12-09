@@ -25,6 +25,13 @@ def test_demo_run_finds_the_fictional_and_real_candidates():
     assert all(s["ok"] and not s.get("stale") for s in result["sources"])
 
 
+def test_ted_copy_of_a_placsp_tender_is_dropped_by_its_link():
+    result = server.find_new_tenders()
+    ids = {c["id"] for c in result["candidates"]}
+    assert "TED-999001-2026" not in ids
+    assert {"ted": "TED-999001-2026", "placsp": "PLACSP-90000001", "match": "exact"} in result["duplicates_of_placsp"]
+
+
 def test_nothing_is_reported_twice():
     run_once()
     again = server.find_new_tenders()
@@ -112,3 +119,14 @@ def test_mcp_tools_over_stdio():
     assert anyio.run(scenario) == [
         "find_new_tenders", "get_profile", "get_tracking_list", "record_assessment", "save_report",
     ]
+
+
+def test_demo_reset_starts_the_demo_from_scratch(isolated):
+    from tender_watch import demo_reset
+    run_once()
+    assert server.find_new_tenders()["candidates"] == []
+    (isolated / "state" / "example.json").write_text("{}", encoding="utf-8")  # a real run's state
+    assert demo_reset.main() == 0
+    assert (isolated / "state" / "example.json").exists()
+    assert not list((isolated / "tracking").glob("demo-*"))
+    assert server.find_new_tenders()["candidates"]

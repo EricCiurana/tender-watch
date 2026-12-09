@@ -74,6 +74,31 @@ def _source_status(name: str, ok: bool, **details: Any) -> dict[str, Any]:
     return {"source": name, "ok": ok, **details}
 
 
+PLACSP_INDEX_DAYS = 60  # for tenders without a deadline
+
+
+def _update_placsp_index(index: dict[str, Any], entries: Any, include: list[str], exclude: list[str],
+                         now: date) -> dict[str, Any]:
+    """PLACSP tenders a TED notice could copy: in the profile's CPV codes, until
+    a week after their deadline. Small: the few facts duplicate detection needs."""
+    index = dict(index)
+    for t in entries:
+        if filters.relevant_cpvs(t["cpvs"], include, exclude):
+            index[t["id"]] = {"placsp_link_id": t.get("placsp_link_id"), "deadline": t.get("deadline"),
+                              "buyer": t.get("buyer"), "title": (t.get("title") or "")[:200],
+                              "cpvs": t["cpvs"][:20], "indexed": now.isoformat()}
+
+    def keep(v: dict[str, Any]) -> bool:
+        try:
+            if v.get("deadline"):
+                return (now - date.fromisoformat(v["deadline"][:10])).days <= 7
+            return (now - date.fromisoformat(v["indexed"])).days <= PLACSP_INDEX_DAYS
+        except (ValueError, TypeError):
+            return False
+
+    return {k: v for k, v in index.items() if keep(v)}
+
+
 def find_new_tenders() -> dict[str, Any]:
     """Read the official sources, keep tenders open for bids that pass the
     profile's exact filters (CPV codes, region, budget, procedure, days to the
@@ -148,39 +173,55 @@ def find_new_tenders() -> dict[str, Any]:
         t["days_left"] = (date.fromisoformat(t["deadline"][:10]) - now).days if t.get("deadline") else None
         candidates.append(t)
 
-    # TED copies of PLACSP tenders: compare with today's PLACSP candidates and the tracking list.
+    # TED copies of PLACSP tenders. TED often publishes days after PLACSP, so the
+    # PLACSP tenders in the profile's CPV codes are remembered until their
+    # deadline (also the ones the filters dropped or the model judged "none").
+    include = [str(c) for c in profile["filters"]["cpv_include"]]
+    exclude = [str(c) for c in profile["filters"].get("cpv_exclude", [])]
+    index = _update_placsp_index(st.get("placsp_index", {}), latest.values(), include, exclude, now)
     tracked_rows = [
-        {"source": "PLACSP", "buyer": r.get("buyer"), "title": r.get("title"),
+        {"source": "PLACSP", "buyer": r.get("buyer"), "title": r.get("title"), "url": r.get("url"),
          "deadline": str(r.get("deadline") or ""), "cpvs": [], "id": r.get("id")}
         for r in tracker.read_rows(name, settings["report_language"]) if str(r.get("id", "")).startswith("PLACSP-")
     ]
+    placsp_known = (list(latest.values()) + tracked_rows
+                    + [{"source": "PLACSP", "id": k, **v} for k, v in index.items() if k not in latest])
     kept = []
+    duplicates = []
     for t in candidates:
         if t["source"] == "TED":
-            twin = dedup.find_duplicate(t, [c for c in candidates if c["source"] == "PLACSP"] + tracked_rows)
-            if twin is not None:
+            match = dedup.find_duplicate(t, placsp_known)
+            if match is not None:
+                twin, how = match
                 discarded["duplicate_of_placsp"] += 1
+                duplicates.append({"ted": t["id"], "placsp": twin["id"], "match": how})
                 continue
         kept.append(t)
     kept.sort(key=lambda t: (t.get("deadline") or "9999"))
 
     _run.clear()
     _run.update({
-        "profile": name, "language": settings["report_language"], "cursors": cursors,
+        "profile": name, "language": settings["report_language"], "cursors": cursors, "placsp_index": index,
         "candidates": {t["id"]: t for t in kept}, "assessments": {}, "updates": tracked_changes,
     })
     _log("find_new_tenders", {"sources": [{k: s.get(k) for k in ("source", "ok", "stale")} for s in sources],
-                              "candidates": len(kept), "discarded": dict(discarded)})
+                              "candidates": len(kept), "discarded": dict(discarded), "duplicates": duplicates})
 
     def compact(t: dict[str, Any]) -> dict[str, Any]:
-        c = {k: t.get(k) for k in ("id", "source", "url", "title", "buyer", "budget_eur", "deadline", "days_left",
-                                   "procedure", "contract_type", "places", "nuts", "relevant_cpvs", "warnings",
-                                   "over_eu_threshold", "file_reference")}
+        c = {k: t.get(k) for k in ("id", "source", "url", "title", "buyer", "budget_eur", "estimated_value_eur",
+                                   "deadline", "days_left", "procedure", "contract_type", "places", "nuts",
+                                   "relevant_cpvs", "warnings", "over_eu_threshold", "file_reference")}
         c["title"] = _clip(c["title"])
+        if t.get("description"):
+            c["description"] = _clip(t["description"])
+        if t.get("duration"):
+            c["duration"] = t["duration"]
         c["lots"] = [{**lot, "title": _clip(lot.get("title"))} for lot in t.get("lots", [])]
         c["solvency_criteria"] = [{**s, "description": _clip(s.get("description"))} for s in t.get("solvency_criteria", [])]
         c["requirements"] = [_clip(r) for r in t.get("requirements", [])]
         c["awarding_criteria"] = [{**a, "description": _clip(a.get("description"))} for a in t.get("awarding_criteria", [])]
+        if t["source"] == "TED" and len(t.get("lots", [])) > 1 and c["awarding_criteria"]:
+            c["awarding_criteria_note"] = "TED lists the criteria of all lots together; which lot each belongs to may be unclear."
         c["documents"] = [{"kind": d["kind"], "name": d["name"]} for d in t.get("documents", [])]
         return c
 
@@ -189,6 +230,7 @@ def find_new_tenders() -> dict[str, Any]:
         "sources": sources,
         "candidates": [compact(t) for t in kept],
         "discarded": dict(discarded),
+        "duplicates_of_placsp": duplicates,
         "tracked_changes": [{"id": t["id"], "title": _clip(t["title"]), "official_status": t["status"],
                              "deadline": t.get("deadline")} for t in tracked_changes],
         "notice": NOTICE,
@@ -275,6 +317,7 @@ def save_report(markdown: str, summary: str = "") -> dict[str, Any]:
     for tender_id, t in _run["candidates"].items():
         st["seen"][tender_id] = {"found": found, "fit": _run["assessments"].get(tender_id, ("not_assessed",))[0]}
     st["cursors"] = _run["cursors"]
+    st["placsp_index"] = _run["placsp_index"]
     state.save(name, st)
 
     folder = home_dir() / "reports"

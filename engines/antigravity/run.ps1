@@ -8,6 +8,7 @@
     mode. Terminal sandbox on. Isolation is weaker than with Claude Code.
 .PARAMETER Demo
     Use the packaged demo snapshot instead of today's official data.
+    Each demo run starts from scratch.
 #>
 [CmdletBinding()]
 param(
@@ -21,6 +22,8 @@ if (-not (Test-Path (Join-Path $Workspace '.agents\mcp_config.json'))) { throw '
 if (-not (Get-Command agy -ErrorAction SilentlyContinue)) { throw 'Antigravity CLI (agy) is not installed or not on PATH.' }
 
 $prompt = "Run today's tender review. Follow AGENTS.md."
+
+if ($Demo) { Reset-Demo }
 
 Push-Location $Workspace
 try {

@@ -58,9 +58,32 @@ def test_ted_copy_of_a_placsp_tender_is_detected():
     p = tender(id="PLACSP-1", buyer="Alcaldía del Ayuntamiento de Don Benito", title="Digitalización con IA de servicios municipales")
     t = tender(id="TED-1", source="TED", buyer="Alcaldia del Ayuntamiento de Don Benito",
                title="Digitalización a través de IA de los servicios municipales", cpvs=["72220000"])
-    assert dedup.find_duplicate(t, [p]) is p
+    assert dedup.find_duplicate(t, [p]) == (p, "likely")
     assert dedup.find_duplicate({**t, "deadline": "2026-12-21"}, [p]) is None
     assert dedup.find_duplicate({**t, "buyer": "Diputación de Badajoz"}, [p]) is None
+
+
+def test_ted_copy_with_the_placsp_link_is_exact():
+    url = "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AbC%2Fd%3D%3D"
+    p = tender(id="PLACSP-1", buyer="Otro nombre", title="Otro título", deadline="2026-12-30", url=url)
+    t = tender(id="TED-1", source="TED", placsp_link_id="AbC/d==")
+    assert dedup.find_duplicate(t, [p]) == (p, "exact")
+    assert dedup.find_duplicate({**t, "placsp_link_id": "otro"}, [p]) is None
+
+
+def test_estimated_value_only_discards_below_the_minimum():
+    # Example profile: 30,000 to 1,500,000 €.
+    below = tender(budget_eur=None, estimated_value_eur=20_000)
+    assert filters.check(below, profile(), TODAY)[0] == "budget"
+    inside = tender(budget_eur=None, estimated_value_eur=600_000)
+    assert filters.check(inside, profile(), TODAY) == (None, ["budget_is_estimated_value"])
+    # The budget may still be within range: it passes, flagged.
+    above = tender(budget_eur=None, estimated_value_eur=11_892_870)
+    reason, warnings = filters.check(above, profile(), TODAY)
+    assert reason is None and "estimated_value_over_max" in warnings
+    lot_inside = tender(budget_eur=None, estimated_value_eur=3_000_000,
+                        lots=[{"estimated_value_eur": 2_000_000}, {"estimated_value_eur": 1_000_000}])
+    assert "estimated_value_over_max" not in filters.check(lot_inside, profile(), TODAY)[1]
 
 
 def test_invalid_profiles_are_rejected(isolated, monkeypatch):

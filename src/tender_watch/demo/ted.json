@@ -1,17 +1,100 @@
 {
- "_note": "Demo data for tender-watch: real TED notices (Publications Office of the EU, CC BY 4.0), trimmed.",
+ "_note": "Demo data for tender-watch: real TED notices (Publications Office of the EU, CC BY 4.0), downloaded on 2026-12-04 with the fields of v0.2 and trimmed to Spanish/English titles; plus one fictional notice ([FICTICIA], 999001-2026), a TED copy of the fictional PLACSP tender 90000001.",
  "notices": [
   {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Ampliación del mantenimiento-garantía..",
+     "Oferta económica..",
+     "Reducción de plazo de ejecución..",
+     "Demostración de una solución similar a la propuesta para este proyecto que demuestre la operatividad real..",
+     "Valoración del documento de memoria técnica general que no superará las 50 páginas sin incluir portada e índice.."
+    ]
+   },
+   "publication-number": "756468-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Certificados de control de calidad expedidos por los institutos o servicios oficiales"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "DAY",
+     "value": "140"
+    }
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AygXW6WRn394zIRvjBVCSw%3D%3D"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-qual-inst"
+   ],
+   "award-criterion-number-lot": [
+    "25",
+    "30",
+    "5",
+    "30",
+    "10"
+   ],
+   "estimated-value-proc": "289010.5",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/756468-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/756468-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/756468-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0000"
+   ],
    "place-of-performance": [
     "ES431",
     "ESP",
     "ES431",
     "ESP"
    ],
-   "deadline-receipt-tender-date-lot": [
-    "2026-12-09+01:00"
+   "title-proc": {
+    "spa": "Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   },
+   "award-criterion-type-lot": [
+    "quality",
+    "price",
+    "quality",
+    "quality",
+    "quality"
    ],
-   "publication-number": "756468-2026",
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "DAY"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "El Ayuntamiento tiene la necesidad de contratar los servicios necesarios para la evolución y mejora de la plataforma de digitalización de servicios municipales existente mediante la incorporación de funcionalidades avanzadas basadas en inteligencia artificial, con el fin de incrementar la eficiencia de la gestión administrativa, mejorar la calidad de los servicios públicos digitales y facilitar una atención más ágil, personalizada y accesible a la ciudadanía. El alcance de las prestaciones comprende el suministro, la configuración, la integración, la implantación en producción, la formación de los usuarios y la garantía-mantenimiento de las soluciones previstas, así como el suministro de las licencias de uso necesarias durante toda la vigencia del contrato."
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "14:00:00+01:00"
+   ],
+   "procedure-type": "open",
    "classification-cpv": [
     "72000000",
     "72220000",
@@ -25,15 +108,17 @@
      "Alcaldia del Ayuntamiento de Don Benito"
     ]
    },
-   "links": {
-    "html": {
-     "SPA": "https://ted.europa.eu/es/notice/-/detail/756468-2026",
-     "ENG": "https://ted.europa.eu/en/notice/-/detail/756468-2026"
-    }
-   },
    "notice-title": {
     "spa": "España – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL).",
     "eng": "Spain – IT services: consulting, software development, Internet and support – Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   },
+   "title-lot": {
+    "spa": [
+     "Digitalización a través de Inteligencia Artificial aplicada a la gestión de los servicios municipales del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+    ]
+   },
+   "description-proc": {
+    "spa": "El Ayuntamiento tiene la necesidad de contratar los servicios necesarios para la evolución y mejora de la plataforma de digitalización de servicios municipales existente mediante la incorporación de funcionalidades avanzadas basadas en inteligencia artificial, con el fin de incrementar la eficiencia de la gestión administrativa, mejorar la calidad de los servicios públicos digitales y facilitar una atención más ágil, personalizada y accesible a la ciudadanía. El alcance de las prestaciones comprende el suministro, la configuración, la integración, la implantación en producción, la formación de los usuarios y la garantía-mantenimiento de las soluciones previstas, así como el suministro de las licencias de uso necesarias durante toda la vigencia del contrato."
    }
   },
   {
@@ -41,6 +126,15 @@
     "ES709",
     "ESP"
    ],
+   "title-proc": {
+    "spa": "Suministro, instalación, configuración, puesta en marcha, gestión y mantenimiento de todos los elementos que constituyen los servicios de telecomunicaciones de la entidad Metropolitano de Tenerife S.A."
+   },
+   "description-lot": {
+    "spa": [
+     "El primer lote aúna distintas prestaciones directamente vinculadas entre sí y complementarias que permiten obtener una red de telecomunicaciones multiservicio convergente de servicios gestionados extremo-a-extremo. El lote 1 aúna las distintas prestaciones que permitirán implementar la red corporativa de telecomunicaciones segura en tránsito gestionada extremo-a-extremo por un único operador, totalmente orientada a satisfacer la demanda de Metrotenerife en cada momento sin separar entornos, con el objetivo de lograr una eficiencia técnica, operativa y económica."
+    ]
+   },
+   "notice-type": "can-modif",
    "publication-number": "756601-2026",
    "classification-cpv": [
     "64200000",
@@ -60,27 +154,129 @@
     ]
    },
    "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/756601-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/756601-2026/pdf"
+    },
     "html": {
-     "SPA": "https://ted.europa.eu/es/notice/-/detail/756601-2026",
-     "ENG": "https://ted.europa.eu/en/notice/-/detail/756601-2026"
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/756601-2026"
     }
    },
+   "identifier-lot": [
+    "LOT-0001"
+   ],
    "notice-title": {
     "spa": "España – Servicios de telecomunicaciones – Suministro, instalación, configuración, puesta en marcha, gestión y mantenimiento de todos los elementos que constituyen los servicios de telecomunicaciones de la entidad Metropolitano de Tenerife S.A.",
     "eng": "Spain – Telecommunications services – Suministro, instalación, configuración, puesta en marcha, gestión y mantenimiento de todos los elementos que constituyen los servicios de telecomunicaciones de la entidad Metropolitano de Tenerife S.A."
+   },
+   "title-lot": {
+    "spa": [
+     "Servicio convergente de comunicaciones corporativas."
+    ]
+   },
+   "description-proc": {
+    "spa": "Suministro, instalación, configuración, puesta en marcha, gestión y mantenimiento de todos los elementos que constituyen los servicios de telecomunicaciones de la entidad Metropolitano de Tenerife S.A."
    }
   },
   {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Experiencia del equipo de trabajo",
+     "Oferta económica",
+     "Propuesta de organización de la secretaría técnica de las Mesas de Inclusión.",
+     "Metodología para la implementación y seguimiento del modelo de gobernanza de las Mesas de Inclusión.",
+     "Metodología para la implementación y seguimiento del modelo de gobernanza de las Mesas de Inclusión.",
+     "Metodología de dinamización y fortalecimiento de las Mesas de Inclusión"
+    ]
+   },
+   "publication-number": "756873-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Volumen de negocios anual medio específico",
+     "Referencias sobre servicios específicos"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "MONTH",
+     "value": "24"
+    }
+   ],
+   "document-url-lot": [
+    "https://www.contratacion.euskadi.eus",
+    "https://www.contratacion.euskadi.eus"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-spec-avg",
+    "slc-abil-ref-services"
+   ],
+   "award-criterion-number-lot": [
+    "11",
+    "40",
+    "10",
+    "15",
+    "10",
+    "14"
+   ],
+   "estimated-value-proc": "678432.9",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/756873-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/756873-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/756873-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0001"
+   ],
    "place-of-performance": [
     "ES211",
     "ESP",
     "ES211",
     "ESP"
    ],
-   "deadline-receipt-tender-date-lot": [
-    "2026-12-09+01:00"
+   "title-proc": {
+    "spa": "Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi"
+   },
+   "award-criterion-type-lot": [
+    "cost",
+    "cost",
+    "quality",
+    "quality",
+    "quality",
+    "quality"
    ],
-   "publication-number": "756873-2026",
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "MONTH"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi"
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "10:00:00+01:00"
+   ],
+   "procedure-type": "open",
    "classification-cpv": [
     "72224000",
     "79315000",
@@ -92,18 +288,92 @@
      "Gobierno Vasco - Economía, Trabajo y Empleo"
     ]
    },
-   "links": {
-    "html": {
-     "SPA": "https://ted.europa.eu/es/notice/-/detail/756873-2026",
-     "ENG": "https://ted.europa.eu/en/notice/-/detail/756873-2026"
-    }
-   },
    "notice-title": {
     "spa": "España – Servicios de consultoría en gestión de proyectos – Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi",
     "eng": "Spain – Project management consultancy services – Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi"
+   },
+   "title-lot": {
+    "spa": [
+     "Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi"
+    ]
+   },
+   "description-proc": {
+    "spa": "Servicios de asistencia técnica a la Dirección de Inclusión para la dinamización e implementación del modelo de gobernanza propio de las de Mesas Locales de Coordinación entre Sistemas de Inclusión Sociolaboral de Euskadi"
    }
   },
   {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-11+01:00",
+    "2026-12-11+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Certificaciones Lote 1.",
+     "Equipo de trabajo .",
+     "Oferta económica Lote 1.",
+     "Memoria Técnica.",
+     "Oferta económica Lote 2.",
+     "Memoria Técnica gestión del Servicio."
+    ]
+   },
+   "publication-number": "757070-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Técnicos o unidades técnicas",
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Técnicos o unidades técnicas"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "YEAR",
+     "value": "1"
+    },
+    {
+     "unit": "YEAR",
+     "value": "1"
+    }
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RmE1CWd1tGEaF6cS8TCh%2FA%3D%3D",
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RmE1CWd1tGEaF6cS8TCh%2FA%3D%3D"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-staff-tech-work",
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-staff-tech-work"
+   ],
+   "award-criterion-number-lot": [
+    "10",
+    "10",
+    "30",
+    "50",
+    "90",
+    "10"
+   ],
+   "estimated-value-proc": "609565.07",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/757070-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/757070-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757070-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0001",
+    "LOT-0002"
+   ],
    "place-of-performance": [
     "ES243",
     "ESP",
@@ -112,37 +382,173 @@
     "ESP",
     "ESP"
    ],
-   "deadline-receipt-tender-date-lot": [
-    "2026-12-11+01:00",
-    "2026-12-11+01:00"
+   "title-proc": {
+    "spa": "Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11"
+   },
+   "estimated-value-lot": [
+    "368925.07",
+    "240640"
    ],
-   "publication-number": "757070-2026",
+   "award-criterion-type-lot": [
+    "quality",
+    "quality",
+    "price",
+    "quality",
+    "price",
+    "quality"
+   ],
+   "estimated-value-cur-lot": [
+    "EUR"
+   ],
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "YEAR",
+    "YEAR"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "Lote 1: Servicio de transcripción de consulta médica con inteligencia artificial",
+     "Lote 2: Servicio de provisión de PTUs (Provisioned Throughput Units) y consumo PAYG (Pay-As-You-Go) en Azure OpenAI Service"
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "23:59:00+01:00",
+    "23:59:00+01:00"
+   ],
+   "procedure-type": "open",
    "classification-cpv": [
     "72212900",
     "72212900",
     "72212900"
-   ],
-   "estimated-value-lot": [
-    "368925.07",
-    "240640"
    ],
    "buyer-name": {
     "spa": [
      "Gerencia de MAZ Mútua de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social nº 11"
     ]
    },
-   "links": {
-    "html": {
-     "SPA": "https://ted.europa.eu/es/notice/-/detail/757070-2026",
-     "ENG": "https://ted.europa.eu/en/notice/-/detail/757070-2026"
-    }
-   },
    "notice-title": {
     "spa": "España – Servicios de desarrollo de software y sistemas informáticos diversos – Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11",
     "eng": "Spain – Miscellaneous software development services and computer systems – Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11"
+   },
+   "title-lot": {
+    "spa": [
+     "Lote 1: Servicio de transcripción de consulta médica con inteligencia artificial",
+     "Lote 2: Servicio de provisión de PTUs (Provisioned Throughput Units) y consumo PAYG (Pay-As-You-Go) en Azure OpenAI Service"
+    ]
+   },
+   "description-proc": {
+    "spa": "Servicio de transcripción de consulta médica con inteligencia artificial y servicio de provisión de capacidad computacional en Azure OpenAI Service para MAZ M.C.S.S. N.º 11"
    }
   },
   {
+   "deadline-receipt-tender-date-lot": [
+    "2026-11-30+01:00",
+    "2026-11-30+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Oferta económica L1.",
+     "Tiempo máximo de elaboración de informes L1.",
+     "Tiempo máximo de respuesta a consultas L1.",
+     "Acciones de concienciación L1.",
+     "Descripción general de la propuesta técnica L1.",
+     "Herramientas propuestas L1.",
+     "Metodología propuesta para la realización de los trabajos L1.",
+     "Plan de formación L1.",
+     "Plan de mantenimiento y mejora continua L1.",
+     "Planificación detallada de los trabajos a realizar L1.",
+     "Oferta económica L2.",
+     "Tiempo máximo de elaboración de informes L2.",
+     "Tiempo máximo de respuesta a consultas L2.",
+     "Acciones de concienciación L2.",
+     "Descripción general de la propuesta técnica L2.",
+     "Herramientas propuestas L2.",
+     "Metodología propuesta para la realización de los trabajos L2.",
+     "Plan de formación L2.",
+     "Plan de mantenimiento y mejora continua L2.",
+     "Planificación detallada de los trabajos a realizar L2."
+    ]
+   },
+   "publication-number": "757164-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Técnicos o unidades técnicas",
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Técnicos o unidades técnicas"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "YEAR",
+     "value": "2"
+    },
+    {
+     "unit": "YEAR",
+     "value": "2"
+    }
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MiouRNd0Rz8ZDGvgaZEVxQ%3D%3D",
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MiouRNd0Rz8ZDGvgaZEVxQ%3D%3D"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-staff-tech-work",
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-staff-tech-work"
+   ],
+   "award-criterion-number-lot": [
+    "35",
+    "10",
+    "10",
+    "5",
+    "5",
+    "5",
+    "10",
+    "5",
+    "10",
+    "5",
+    "35",
+    "10",
+    "10",
+    "5",
+    "5",
+    "5",
+    "10",
+    "5",
+    "10",
+    "5"
+   ],
+   "estimated-value-proc": "283764.4",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/757164-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/757164-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757164-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0001",
+    "LOT-0002"
+   ],
    "place-of-performance": [
     "ES523",
     "ESP",
@@ -151,11 +557,76 @@
     "ESP",
     "ESP"
    ],
-   "deadline-receipt-tender-date-lot": [
-    "2026-11-30+01:00",
-    "2026-11-30+01:00"
+   "title-proc": {
+    "spa": "Contratación de servicios para el seguimiento y adecuación al reglamento de protección de datos (UE) 2016/679 (RGPD), Ley orgánica 3/2018 (LOPDGDD) y designación externa del delegado de protección de datos, así como el mantenimiento y mejora continua del esquema nacional de seguridad y servicios extraordinarios por precios unitarios."
+   },
+   "estimated-value-lot": [
+    "200235.2",
+    "83382.4"
    ],
-   "publication-number": "757164-2026",
+   "award-criterion-type-lot": [
+    "price",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "price",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality",
+    "quality"
+   ],
+   "estimated-value-cur-lot": [
+    "EUR"
+   ],
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "YEAR",
+    "YEAR"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "L1 - Servicios de seguimiento y adecuación al Reglamento de Protección de Datos (UE) 2016/679 (RGPD), de la Ley Orgánica 3/2018 (LOPD-GDD) y designación externa del Delegado de Protección de Datos",
+     "L2 - Servicios de mantenimiento, mejora continua y auditorías del Esquema Nacional de Seguridad (ENS)"
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "23:59:00+01:00",
+    "23:59:00+01:00"
+   ],
+   "procedure-type": "open",
    "classification-cpv": [
     "72150000",
     "72224000",
@@ -164,37 +635,107 @@
     "72224000",
     "72224000"
    ],
-   "estimated-value-lot": [
-    "200235.2",
-    "83382.4"
-   ],
    "buyer-name": {
     "spa": [
      "Rectorado de la Universitat Politècnica de València"
     ]
    },
-   "links": {
-    "html": {
-     "SPA": "https://ted.europa.eu/es/notice/-/detail/757164-2026",
-     "ENG": "https://ted.europa.eu/en/notice/-/detail/757164-2026"
-    }
-   },
    "notice-title": {
     "spa": "España – Servicios de consultoría en auditoría informática y en equipo informático – Contratación de servicios para el seguimiento y adecuación al reglamento de protección de datos (UE) 2016/679 (RGPD), Ley orgánica 3/2018 (LOPDGDD) y designación externa del delegado de protección de datos, así como el mantenimiento y mejora continua del esquema nacional de seguridad y servicios extraordinarios por precios unitarios.",
     "eng": "Spain – Computer audit consultancy and hardware consultancy services – Contratación de servicios para el seguimiento y adecuación al reglamento de protección de datos (UE) 2016/679 (RGPD), Ley orgánica 3/2018 (LOPDGDD) y designación externa del delegado de protección de datos, así como el mantenimiento y mejora continua del esquema nacional de seguridad y servicios extraordinarios por precios unitarios."
+   },
+   "title-lot": {
+    "spa": [
+     "L1 - Servicios de seguimiento y adecuación al Reglamento de Protección de Datos (UE) 2016/679 (RGPD), de la Ley Orgánica 3/2018 (LOPD-GDD) y designación externa del Delegado de Protección de Datos",
+     "L2 - Servicios de mantenimiento, mejora continua y auditorías del Esquema Nacional de Seguridad (ENS)"
+    ]
+   },
+   "description-proc": {
+    "spa": "La Universitat Politécnica de València precisa garantizar de forma continuada el cumplimiento de las obligaciones legales y regulatorias que le resultan exigibles en materia de protección de datos personales y seguridad de la información, en atención a su condición de universidad pública, responsable y encargada del tratamiento de datos personales y entidad integrante del sector público. Esta necesidad deriva, por una parte, de la obligación de cumplir y mantener actualizadas las medidas técnicas y organizativas exigidas por el Reglamento (UE) 2016/679, General de Protección de Datos (RGPD), y por la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPD-GDD), así como de asegurar la Id: UPV-GENFirmaExt-424393 Cod. Verificació: A3KSSM17D6WU4G21 adecuación permanente de los tratamientos de datos personales realizados por la Universitat a las disposiciones normativas vigentes. Asimismo, la Universitat Politècnica de València debe garantizar el cumplimiento de los requisitos establecidos en el Esquema Nacional de Seguridad (ENS), manteniendo y mejorando de forma continua las medidas de seguridad implantadas, revisando periódicamente su adecuación a los riesgos existentes y adaptándolas a las modificaciones normativas, organizativas y tecnológicas que puedan producirse. Esta necesidad resulta especialmente relevante teniendo en cuenta que la Universitat dispone de certificación del ENS en categoría media y debe asegurar el mantenimiento de las condiciones que permiten conservar dicha certificación. Igualmente, de conformidad con lo dispuesto en el artículo 37 del RGPD, la Universitat Politècnica de València está obligada a disponer de un Delegado de Protección de Datos que supervise el cumplimiento de la normativa de protección de datos, asesore a la organización en esta materia y actúe como punto de contacto con la autoridad de control y con los interesados. Por otra parte, la progresiva digitalización de los procedimientos universitarios y la prestación de servicios mediante administración electrónica requieren garantizar la confidencialidad,integridad, disponibilidad, autenticidad y trazabilidad de la información y de los sistemas que la soportan, asegurando una gestión adecuada de la seguridad de la información en el conjunto de la organización. En consecuencia, la Universitat Politècnica de València necesita disponer de los medios especializados necesarios para asegurar el mantenimiento, revisión, actualización y mejora continua de los mecanismos de cumplimiento normativo en materia de protección de datos personales y seguridad de la información, garantizando el adecuado desempeño de las funciones exigidas por la normativa aplicable."
    }
   },
   {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-11+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Criterios de adjudicación ponderables en función de un juicio de valor",
+     "Criterios de adjudicación valorados mediante la aplicación de fórmulas"
+    ]
+   },
+   "publication-number": "757228-2026",
+   "contract-duration-period-lot": [
+    {
+     "unit": "MONTH",
+     "value": "33"
+    }
+   ],
+   "document-url-lot": [
+    "https://www.ceh.junta-andalucia.es/haciendayadministracionpublica/apl/pdc-front-publico/perfiles-licitaciones/perfiles-contratante"
+   ],
+   "award-criterion-number-lot": [
+    "50",
+    "50"
+   ],
+   "estimated-value-proc": "7693884.23",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/757228-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/757228-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757228-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0001"
+   ],
    "place-of-performance": [
     "ES618",
     "ESP",
     "ES618",
     "ESP"
    ],
-   "deadline-receipt-tender-date-lot": [
-    "2026-12-11+01:00"
+   "title-proc": {
+    "spa": "CONTRATO DE SERVICIOS DE DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA"
+   },
+   "estimated-value-lot": [
+    "7693884.23"
    ],
-   "publication-number": "757228-2026",
+   "award-criterion-type-lot": [
+    "quality",
+    "cost"
+   ],
+   "estimated-value-cur-lot": [
+    "EUR"
+   ],
+   "award-criterion-name-lot": {
+    "spa": [
+     "Criterios Juicio Valor",
+     "Proposición económica"
+    ]
+   },
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "MONTH"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA"
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "12:00:00+01:00"
+   ],
+   "procedure-type": "open",
    "classification-cpv": [
     "72300000",
     "72310000",
@@ -219,36 +760,118 @@
     "38221000",
     "90714100"
    ],
-   "estimated-value-lot": [
-    "7693884.23"
-   ],
    "buyer-name": {
     "spa": [
      "JUNTA DE ANDALUCIA"
     ]
    },
-   "links": {
-    "html": {
-     "SPA": "https://ted.europa.eu/es/notice/-/detail/757228-2026",
-     "ENG": "https://ted.europa.eu/en/notice/-/detail/757228-2026"
-    }
-   },
    "notice-title": {
     "spa": "España – Servicios relacionados con datos – CONTRATO DE SERVICIOS DE DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA",
     "eng": "Spain – Data services – CONTRATO DE SERVICIOS DE DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA"
+   },
+   "title-lot": {
+    "spa": [
+     "DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA"
+    ]
+   },
+   "description-proc": {
+    "spa": "CONTRATO DE SERVICIOS DE DESARROLLO DE UNA PLATAFORMA INNOVADORA DE ANÁLISIS INTEGRADO DE DATOS ESPACIALES DE ANDALUCÍA"
    }
   },
   {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "award-criterion-description-lot": {
+    "spa": [
+     "Ampliación del mantenimiento-garantía..",
+     "Oferta económica..",
+     "Reducción de plazo de ejecución..",
+     "Demostración de una solución similar a la propuesta para este proyecto que demuestre la operatividad real..",
+     "Valoración del documento de memoria técnica general que no superará las 50 páginas sin incluir portada e índice.."
+    ]
+   },
+   "publication-number": "757529-2026",
+   "selection-criterion-description-lot": {
+    "spa": [
+     "Cifra anual de negocio",
+     "Trabajos realizados",
+     "Certificados de control de calidad expedidos por los institutos o servicios oficiales"
+    ]
+   },
+   "contract-duration-period-lot": [
+    {
+     "unit": "DAY",
+     "value": "140"
+    }
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lpoKKxvoOz1PpzdqOdhuWg%3D%3D"
+   ],
+   "selection-criterion-lot": [
+    "slc-stand-to-gen",
+    "slc-abil-ref-services",
+    "slc-abil-qual-inst"
+   ],
+   "award-criterion-number-lot": [
+    "25",
+    "30",
+    "5",
+    "30",
+    "10"
+   ],
+   "estimated-value-proc": "243377.32",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/757529-2026/xml"
+    },
+    "pdf": {
+     "SPA": "https://ted.europa.eu/es/notice/757529-2026/pdf"
+    },
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/757529-2026"
+    }
+   },
+   "identifier-lot": [
+    "LOT-0000"
+   ],
    "place-of-performance": [
     "ES431",
     "ESP",
     "ES431",
     "ESP"
    ],
-   "deadline-receipt-tender-date-lot": [
-    "2026-12-09+01:00"
+   "title-proc": {
+    "spa": "Evolución y mejora del Portal GIS del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   },
+   "award-criterion-type-lot": [
+    "quality",
+    "price",
+    "quality",
+    "quality",
+    "quality"
    ],
-   "publication-number": "757529-2026",
+   "estimated-value-cur-proc": "EUR",
+   "duration-period-unit-lot": [
+    "DAY"
+   ],
+   "award-criterion-number-weight-lot": [
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa",
+    "poi-exa"
+   ],
+   "description-lot": {
+    "spa": [
+     "El Ayuntamiento tiene la necesidad de contratar los servicios necesarios para la evolución, modernización y mejora del Portal GIS actualmente existente, mediante la incorporación de nuevas funcionalidades, la optimización de las prestaciones disponibles y la actualización de sus componentes tecnológicos, con el fin de disponer de una plataforma más eficiente, accesible, interoperable y orientada a las necesidades actuales de gestión, consulta, visualización y difusión de la información geográfica. El alcance de las prestaciones comprende el suministro, la configuración, la integración, la implantación en producción, la formación de los usuarios y la garantía-mantenimiento de las soluciones previstas, así como el suministro de las licencias de uso necesarias durante toda la vigencia del contrato."
+    ]
+   },
+   "deadline-receipt-tender-time-lot": [
+    "14:00:00+01:00"
+   ],
+   "procedure-type": "open",
    "classification-cpv": [
     "72000000",
     "72220000",
@@ -262,17 +885,61 @@
      "Alcaldia del Ayuntamiento de Don Benito"
     ]
    },
-   "links": {
-    "html": {
-     "SPA": "https://ted.europa.eu/es/notice/-/detail/757529-2026",
-     "ENG": "https://ted.europa.eu/en/notice/-/detail/757529-2026"
-    }
-   },
    "notice-title": {
     "spa": "España – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Evolución y mejora del Portal GIS del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL).",
     "eng": "Spain – IT services: consulting, software development, Internet and support – Evolución y mejora del Portal GIS del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+   },
+   "title-lot": {
+    "spa": [
+     "Evolución y mejora del Portal GIS del Ilmo. Ayuntamiento de Don Benito. Este proyecto podrá ser cofinanciado por la Unión Europea a través del Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa Plurirregional de España 2021-2027 dentro de la Estrategia de Desarrollo Integrado Local (Plan EDIL)."
+    ]
+   },
+   "description-proc": {
+    "spa": "El Ayuntamiento tiene la necesidad de contratar los servicios necesarios para la evolución, modernización y mejora del Portal GIS actualmente existente, mediante la incorporación de nuevas funcionalidades, la optimización de las prestaciones disponibles y la actualización de sus componentes tecnológicos, con el fin de disponer de una plataforma más eficiente, accesible, interoperable y orientada a las necesidades actuales de gestión, consulta, visualización y difusión de la información geográfica. El alcance de las prestaciones comprende el suministro, la configuración, la integración, la implantación en producción, la formación de los usuarios y la garantía-mantenimiento de las soluciones previstas, así como el suministro de las licencias de uso necesarias durante toda la vigencia del contrato."
+   }
+  },
+  {
+   "publication-number": "999001-2026",
+   "notice-type": "cn-standard",
+   "procedure-type": "open",
+   "notice-title": {
+    "spa": "España – Servicios de desarrollo de software – [FICTICIA] Desarrollo evolutivo y mantenimiento del portal de transparencia"
+   },
+   "title-proc": {
+    "spa": "[FICTICIA] Desarrollo evolutivo y mantenimiento del portal de transparencia y sede electrónica"
+   },
+   "buyer-name": {
+    "spa": [
+     "Ayuntamiento de Villaejemplo (ficticio)"
+    ]
+   },
+   "classification-cpv": [
+    "72212000"
+   ],
+   "place-of-performance": [
+    "ES300",
+    "ESP"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-18+01:00"
+   ],
+   "deadline-receipt-tender-time-lot": [
+    "09:00:00+01:00"
+   ],
+   "estimated-value-proc": "290400",
+   "estimated-value-cur-proc": "EUR",
+   "identifier-lot": [
+    "LOT-0000"
+   ],
+   "document-url-lot": [
+    "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FICTICIA90000001"
+   ],
+   "links": {
+    "html": {
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/999001-2026"
+    }
    }
   }
  ],
- "totalNoticeCount": 7
+ "totalNoticeCount": 8
 }

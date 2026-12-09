@@ -7,6 +7,7 @@
 .PARAMETER Demo
     Use the packaged demo snapshot (fictional company, real and fictional
     tenders) instead of today's official data. Saved as demo-<...>.
+    Each demo run starts from scratch.
 #>
 [CmdletBinding()]
 param(
@@ -23,6 +24,8 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { throw 'Claude Cod
 $allowed = ($AllTools | ForEach-Object { "mcp__tenders__$_" }) -join ','
 $denied  = 'Bash,Edit,Write,WebFetch,WebSearch'
 $prompt  = "Run today's tender review. Follow AGENTS.md."
+
+if ($Demo) { Reset-Demo }
 
 Push-Location $Workspace
 try {

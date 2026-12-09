@@ -4,6 +4,33 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-12-04
+
+### Added
+- Full TED notices, from the same Search API call: procedure type, estimated
+  value (whole and per lot), lots with titles, description, selection criteria,
+  awarding criteria with weights, links to the tender documents and the notice
+  PDF, contract duration, notice type, "can be done anywhere".
+- Exact duplicate detection: a TED notice that links to a PLACSP tender is
+  matched by that link. The output lists each duplicate and how it was matched.
+- `python -m tender_watch.ted <numbers> --out <file>`: saves the API's answer
+  for some notices, to update test data.
+- PLACSP: the estimated value, besides the budget.
+- Each demo run (`-Demo`) starts from scratch: before, a second demo run found
+  nothing new because the snapshot had already been reported.
+
+### Changed
+- TED's figure is the estimated value, not the budget: it filters only when it
+  is below the profile's minimum; above the maximum it passes with a warning.
+- TED copies are compared with every PLACSP tender read in the run, also the
+  ones the filters dropped.
+- The procedure filter now applies to TED tenders.
+- Run instructions (v0.2): how to read TED's estimated values, criteria without
+  thresholds and criteria of several lots.
+
+### Fixed
+- 0.1 showed the sum of TED's lot values as a budget without VAT.
+
 ## [0.1.0] — 2026-12-04
 
 ### Added

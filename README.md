@@ -9,8 +9,9 @@ profile, and writes a report with one card per tender: what is being bought, by
 whom, budget, deadline, and how well it fits. A tracking list keeps every
 tender found, with a status the team edits (interesting, discarded, bidding).
 
-> **Status:** v0.1 — PLACSP and TED, exact filters in code, fit assessed by the
-> model, daily report and an Excel tracking list. Run it by hand; scheduling is v0.3.
+> **Status:** v0.2 — PLACSP and TED (with the full TED notice: value, procedure,
+> lots, criteria), exact filters in code, fit assessed by the model, daily report
+> and an Excel tracking list. Run it by hand; scheduling is v0.4.
 
 ## Principles
 
@@ -38,7 +39,8 @@ powershell -ExecutionPolicy Bypass -File .\engines\claude\run.ps1         # toda
 ```
 
 The demo uses a fictional company and a snapshot of real notices, plus a few
-fictional tenders marked "[FICTICIA]".
+fictional tenders marked "[FICTICIA]". Each demo run starts from scratch; its
+files are kept apart (`demo-…`) and never mix with real runs.
 
 For your own company, copy `%LOCALAPPDATA%\tender-watch\profiles\example.yaml` to
 `<name>.yaml` in the same folder, describe what you do (and what you do not), set
@@ -64,8 +66,12 @@ Tests run offline on the packaged demo data and fail if anything touches the net
   open data only once a month. Until regional sources are added, the agent can
   miss them or find them late.
 - TED only covers tenders above the EU thresholds. The same tender is often in
-  both sources; TED copies are matched by buyer, deadline and title, which can
-  occasionally miss one.
+  both sources. When TED links to the PLACSP tender, the match is exact;
+  otherwise it is matched by buyer, deadline and title, which can occasionally
+  miss one.
+- TED gives the estimated value (with extensions and options), not the budget
+  without VAT, and its solvency criteria have no thresholds: those are in the
+  tender documents. The report says so.
 - If a source fails or has not been updated for 36 hours, the report says so:
   "nothing new" may then mean "no data".
 
@@ -74,8 +80,9 @@ Tests run offline on the packaged demo data and fail if anything touches the net
 | Version | Scope |
 |---|---|
 | 0.1 | PLACSP + TED, filter by profile, fit assessment, daily report, tracking list |
-| 0.2 | Read the tender documents (pliegos): solvency and other requirements vs the profile |
-| 0.3 | Daily scheduled task and notification |
+| 0.2 | Full TED notices: estimated value, procedure, lots, selection and awarding criteria; exact PLACSP–TED matching |
+| 0.3 | Read the tender documents (pliegos): solvency thresholds and other requirements vs the profile |
+| 0.4 | Daily scheduled task and notification |
 | later | Regional platforms |
 
 See [`docs/DECISIONS.md`](docs/DECISIONS.md) for the reasoning behind the design.
