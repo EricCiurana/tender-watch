@@ -9,9 +9,11 @@ profile, and writes a report with one card per tender: what is being bought, by
 whom, budget, deadline, and how well it fits. A tracking list keeps every
 tender found, with a status the team edits (interesting, discarded, bidding).
 
-> **Status:** v0.2 — PLACSP and TED (with the full TED notice: value, procedure,
-> lots, criteria), exact filters in code, fit assessed by the model, daily report
-> and an Excel tracking list. Run it by hand; scheduling is v0.4.
+> **Status:** v0.3 — PLACSP and TED (Spain or the whole EU), with the full TED
+> notice; exact filters in code, including keywords for broad CPV codes; fit
+> assessed by the model against the profile, its red lines and, for new
+> companies, the solvency rules that apply to them; daily report and an Excel
+> tracking list. Run it by hand; scheduling is v0.5.
 
 ## Principles
 
@@ -46,6 +48,17 @@ For your own company, copy `%LOCALAPPDATA%\tender-watch\profiles\example.yaml` t
 `<name>.yaml` in the same folder, describe what you do (and what you do not), set
 your CPV codes, regions, budget range and solvency, and set `profile: <name>` in
 `%LOCALAPPDATA%\tender-watch\settings.yaml`. Profiles never live in the repository.
+
+Optional profile fields (see `example.yaml`): `countries` (search TED in other EU
+countries, or `EU`), `keywords` (broad CPV codes such as all IT or all R&D count
+only with one of your words), `founded` (a company under five years old has
+different solvency rules), `offerings`, `team` and `red_lines` (conditions you
+never accept, such as a perpetual licence). Before the first run of a new
+profile, see what TED finds for it and what would pass its filters:
+
+```powershell
+& "$env:LOCALAPPDATA\tender-watch\venv\Scripts\python.exe" -m tender_watch.ted --check --days 30
+```
 
 Reports go to `%LOCALAPPDATA%\tender-watch\reports`, the tracking list to
 `%LOCALAPPDATA%\tender-watch\tracking\<profile>.xlsx`. In the tracking list, the
@@ -84,8 +97,9 @@ Tests run offline on the packaged demo data and fail if anything touches the net
 |---|---|
 | 0.1 | PLACSP + TED, filter by profile, fit assessment, daily report, tracking list |
 | 0.2 | Full TED notices: estimated value, procedure, lots, selection and awarding criteria; exact PLACSP–TED matching |
-| 0.3 | Read the tender documents (pliegos): solvency thresholds and other requirements vs the profile |
-| 0.4 | Daily scheduled task and notification |
+| 0.3 | Real company profiles: the whole EU, keywords for broad CPV codes, red lines, new companies |
+| 0.4 | Read the tender documents (pliegos): solvency thresholds and other requirements vs the profile |
+| 0.5 | Daily scheduled task and notification |
 | later | Regional platforms |
 
 See [`docs/DECISIONS.md`](docs/DECISIONS.md) for the reasoning behind the design.

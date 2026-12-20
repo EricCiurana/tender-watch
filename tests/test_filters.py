@@ -93,3 +93,32 @@ def test_invalid_profiles_are_rejected(isolated, monkeypatch):
     (folder / "bad.yaml").write_text("profile_version: 1\ncompany: {name: X, description: Y}\nfilters: {cpv_include: ['72a'], regions_nuts: [ES]}\n", encoding="utf-8")
     with pytest.raises(config.ConfigError, match="cpv_include"):
         config.load_profile("bad")
+
+
+def test_keywords_for_broad_cpv_codes():
+    p = profile()
+    p["filters"]["cpv_include"] = ["31712", "48", "73"]
+    p["filters"]["cpv_exclude"] = []
+    p["filters"]["keywords"] = {"cpv": ["48", "73"], "words": ["asic", "circuito* integrado*", "microelectr*", "eda"]}
+    p["filters"]["budget_eur"] = {}
+    rd = dict(cpvs=["73100000"], budget_eur=None, estimated_value_eur=None)
+    assert filters.check(tender(title="Diseño de un ASIC analógico", **rd), p, TODAY)[0] is None
+    assert filters.check(tender(title="Estudio de microelectrónica de potencia", **rd), p, TODAY)[0] is None
+    assert filters.check(tender(title="Investigación sobre la edad de los olivos", **rd), p, TODAY)[0] == "keywords"
+    assert filters.check(tender(title="Licencias de AutoCAD", cpvs=["48321000"], budget_eur=None), p, TODAY)[0] == "keywords"
+    # A narrow code needs no word.
+    assert filters.check(tender(title="Suministro de chips", cpvs=["31712110"], budget_eur=None), p, TODAY)[0] is None
+    # TED's own full-text match is not enough: the word must be in the titles,
+    # descriptions or lots, in any of their languages.
+    assert filters.check(tender(title="Obras", search_text="Stavebné práce", **rd), p, TODAY)[0] == "keywords"
+    assert filters.check(tender(title="Lot 3", search_text="Conception d'un ASIC", **rd), p, TODAY)[0] is None
+    # Words in a lot's title count too.
+    assert filters.check(tender(title="Servicios de I+D", lots=[{"title": "Lote 2: circuitos integrados"}], **rd), p, TODAY)[0] is None
+
+
+def test_eu_regions():
+    p = profile()
+    p["filters"]["regions_nuts"] = ["EU"]
+    assert filters.check(tender(nuts=["FR101"]), p, TODAY)[0] is None
+    assert filters.check(tender(nuts=["EL30"]), p, TODAY)[0] is None
+    assert filters.check(tender(nuts=["UKI3"]), p, TODAY)[0] == "region"

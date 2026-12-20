@@ -1,5 +1,7 @@
-# Real company profiles are confidential
-profiles/*.local.yaml
+# Real company profiles are confidential: they live in the agent's home folder.
+# Only the fictional example may be in the repository.
+profiles/*
+!profiles/example.yaml
 
 # Real downloads used while developing (official data, but large and changing)
 samples/

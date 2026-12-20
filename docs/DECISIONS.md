@@ -141,3 +141,39 @@ entries are older than what was already read, an entry is skipped if a newer
 version of the same tender was already read after the gap. The report says when
 PLACSP is catching up. TED, which can also have more results than one page after
 some days without running, now reads up to four pages (1,000 notices).
+
+## 018 — Broad CPV codes need a word, and TED searches it
+
+A niche company (analog chip design, say) gets its tenders under codes that are
+huge: all IT services, all software, all R&D. Across the EU that is thousands of
+notices a month, nearly all irrelevant. A profile can therefore mark some codes
+as broad (`filters.keywords.cpv`) and give words: a tender whose matching codes
+are all broad passes only if one of the words appears. For TED the words go into
+the query itself, one full text condition per word (`FT~(asic) OR
+FT~"circuito integrado" OR ...`): inside a single `FT~(...)` TED requires all
+the words, and an `OR` there is accepted but gives wrong results (the first
+version of this query found nothing in 90 days). So only notices that mention
+the words are downloaded. But TED's full text search is wide: in the first real check, a word
+anywhere in a notice brought in telecom services, solar panels and building
+works. So the code checks the words again, for both sources, in the titles,
+descriptions and lots (for TED in every language they come in, plus TED's
+Spanish and English translations of the title): whole words, `*` for any
+ending. Specific codes (integrated circuits) need no
+word. `python -m tender_watch.ted --check` runs a profile's TED search and its
+filters and lists what would reach the model, to tune a profile before its
+first run without spending anything on the model.
+
+## 019 — Red lines and new companies are judged by the model, with the rules written down
+
+Some conditions decide a bid on their own: a company may never sell a perpetual
+licence or its source code. They are listed in the profile (`company.red_lines`)
+and the run instructions make them absolute. Whether a tender requires one is
+written in prose, often only in the tender documents, so the code cannot check
+it: the model must quote the notice or say it has to be checked. The same goes
+for new companies. Spanish law relieves companies under five years old from
+proving a record of contracts, but only outside harmonised contracts, and lets
+them prove economic solvency by other means; the instructions state these rules
+with their articles so the report says what to check, without pretending to be
+legal advice. Searching other EU countries (`filters.countries`) is a profile
+choice; their notices come with TED's Spanish translation of the title and the
+original language is shown.

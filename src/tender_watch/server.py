@@ -51,9 +51,10 @@ def _clip(text: str | None) -> str | None:
 
 
 def get_profile() -> dict[str, Any]:
-    """The company this run is for: what it does and does not do, its exact
-    filters, and what it can prove (turnover, largest similar contract,
-    certifications, classification). Also the report language. Call this first."""
+    """The company this run is for: what it does and does not do, what it sells,
+    its team, its red lines, when it was founded, its exact filters, and what it
+    can prove (turnover, largest similar contract, certifications,
+    classification). Also the report language. Call this first."""
     settings = load_settings()
     profile = load_profile(settings["profile"])
     _log("get_profile", {"profile": settings["profile"]})
@@ -145,7 +146,7 @@ def find_new_tenders() -> dict[str, Any]:
     if settings["sources"]["ted"]["enabled"]:
         try:
             since = ted.since_date(st["cursors"].get("ted"), settings["first_run_days"], now)
-            res = ted.fetch([str(c) for c in profile["filters"]["cpv_include"]], since)
+            res = ted.fetch(profile["filters"], since)
             ted_entries = res["entries"]
             cursors["ted"] = now.isoformat()
             sources.append(_source_status(

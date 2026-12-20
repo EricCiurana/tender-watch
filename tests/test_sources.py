@@ -39,10 +39,33 @@ def test_placsp_cursor_compares_instants_not_strings():
 
 
 def test_ted_query_uses_cpv_hierarchy():
-    q = ted.build_query(["722", "7215", "x"], date(2026, 12, 1))
+    q = ted.build_query({"cpv_include": ["722", "7215", "x"]}, date(2026, 12, 1))
     assert q.startswith("buyer-country=ESP AND publication-date>=20261201 AND (")
+    assert q.endswith(" SORT BY publication-number DESC")
     assert "classification-cpv=72200000" in q and "classification-cpv=72150000" in q
     assert "x" not in q.split("AND (")[1]
+
+
+def test_ted_query_for_the_eu_with_keywords_for_broad_codes():
+    q = ted.build_query({
+        "countries": ["EU"], "cpv_include": ["31712", "48", "73"],
+        "keywords": {"cpv": ["48", "73"], "words": ["asic", "circuito* integrado*", "microelectr*", "mixed-signal"]},
+    }, date(2026, 11, 9))
+    assert q.startswith("buyer-country IN (AUT BEL BGR ") and len(q.split("IN (")[1].split(")")[0].split()) == 27
+    # One full text condition per word: inside one FT~(...) TED requires all of them.
+    assert ('(classification-cpv=31712000) OR ((classification-cpv=48000000 OR classification-cpv=73000000) AND '
+            '(FT~(asic) OR FT~"circuito integrado" OR FT=(microelectr*) OR FT~"mixed-signal"))') in q
+
+
+def test_ted_foreign_notice_uses_the_spanish_translation_and_nuts():
+    n = {"publication-number": "5-2026", "title-proc": {"fra": "Conception de circuits analogiques"},
+         "notice-title": {"spa": "Francia – Servicios de I+D – Diseño de circuitos analógicos", "fra": "x"},
+         "place-of-performance": ["FRA", "FR101"], "deadline-receipt-tender-date-lot": ["2027-01-20+01:00"]}
+    t = ted.parse_notice(n, spain_only=False)
+    assert t["title"] == "Diseño de circuitos analógicos" and t["language"] == "fra"
+    assert t["nuts"] == ["FR101"]
+    assert ted.parse_notice({**n, "place-of-performance": ["DEU"]}, spain_only=False)["nuts"] == ["DE"]
+    assert ted.parse_notice({**n, "place-of-performance": ["anyw"]}, spain_only=False)["nuts"] == []
 
 
 def test_ted_notice_parsing():

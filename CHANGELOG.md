@@ -4,6 +4,25 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] — 2026-12-09
+
+### Added
+- Profiles for real companies:
+  - `filters.countries`: search TED in other EU countries, or `EU` for all;
+    `regions_nuts` accepts `EU`. Foreign notices show TED's Spanish title and
+    their original language.
+  - `filters.keywords`: broad CPV codes count only with one of the profile's
+    words. TED gets them in its query; then the code looks for them in the
+    titles, descriptions and lots of both sources (for TED, in every language).
+  - `company.founded`, `offerings`, `team`, `red_lines`.
+- Run instructions (v0.3): red lines are absolute; the solvency rules for
+  companies under five years old (Spain and the EU); a company that does not
+  exist yet cannot bid; tenders from other countries.
+- `python -m tender_watch.ted --check`: what TED finds for the active profile
+  and what would pass its filters, before its first run. With `--all`, every
+  notice found, with its discard reason and the word that matched.
+- `.gitignore` keeps any profile other than the example out of the repository.
+
 ## [0.2.1] — 2026-12-09
 
 ### Fixed

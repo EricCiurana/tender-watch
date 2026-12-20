@@ -16,6 +16,15 @@ company:
     telecom services, and we do not do on-site support outside Madrid.
   employees: 25
   headquarters_nuts: ES300      # Comunidad de Madrid
+  # Optional:
+  # founded: 2027-01-15         # under five years old: the report checks the
+  #                             # solvency rules for new companies
+  # offerings:                  # what it sells, one sentence each
+  #   - ...
+  # team: >                     # who would do the work (useful without a record)
+  #   ...
+  # red_lines:                  # absolute: a tender that requires one is not a fit
+  #   - Never a perpetual licence or the source code of our software.
 
 # Hard filters, applied in code before the model sees anything.
 filters:
@@ -28,8 +37,12 @@ filters:
   cpv_exclude:
     - "302"                     # computer equipment (hardware)
     - "48"                      # software packages (licences)
-  regions_nuts:                 # where the contract is performed; ES = all Spain
+  regions_nuts:                 # where the contract is performed; ES = all Spain, EU = any member state
     - ES
+  # countries: [ESP]            # buyer countries searched in TED: ISO codes or EU (default ESP)
+  # keywords:                   # broad CPV codes count only with one of these words
+  #   cpv: ["72", "73"]         # (TED searches them in the whole notice, in every language)
+  #   words: ["asic", "circuito* integrado*"]   # whole words; * = any ending
   budget_eur:
     min: 30000
     max: 1500000

@@ -21,6 +21,8 @@ from typing import Any
 
 import yaml
 
+from .regions import EU_COUNTRIES
+
 PACKAGE_DIR = Path(__file__).parent
 DEMO_DIR = PACKAGE_DIR / "demo"
 DEMO_TODAY = date(2026, 12, 1)  # the demo data is a snapshot; its "today" is fixed
@@ -113,8 +115,26 @@ def _validate_profile(p: dict[str, Any], path: Path) -> None:
     if not f.get("cpv_include"):
         fail("filters.cpv_include needs at least one CPV prefix")
     regions = f.get("regions_nuts", [])
-    if not regions or not all(re.fullmatch(r"[A-Z]{2}[A-Z0-9]{0,3}", str(r)) for r in regions):
-        fail("filters.regions_nuts must list NUTS codes such as ES, ES30 or ES300")
+    if not regions or not all(r == "EU" or re.fullmatch(r"[A-Z]{2}[A-Z0-9]{0,3}", str(r)) for r in regions):
+        fail("filters.regions_nuts must list NUTS codes such as ES, ES30 or ES300, or EU")
+    countries = f.get("countries", ["ESP"])
+    if not isinstance(countries, list) or not all(c == "EU" or c in EU_COUNTRIES for c in countries):
+        fail("filters.countries must list EU countries as ISO codes (ESP, FRA, DEU...) or EU")
+    keywords = f.get("keywords")
+    if keywords is not None:
+        if not isinstance(keywords, dict) or not keywords.get("cpv") or not keywords.get("words"):
+            fail("filters.keywords needs 'cpv' (the broad CPV prefixes it applies to) and 'words'")
+        if not all(re.fullmatch(r"\d{1,8}", str(c)) for c in keywords["cpv"]):
+            fail("filters.keywords.cpv must be CPV prefixes (digits only)")
+        if not all(isinstance(w, str) and w.strip(" *") and '"' not in w for w in keywords["words"]):
+            fail("filters.keywords.words must be words or phrases, without quotes")
+    company_lists = {k: company.get(k) for k in ("red_lines", "offerings")}
+    for key, value in company_lists.items():
+        if value is not None and not (isinstance(value, list) and all(isinstance(v, str) for v in value)):
+            fail(f"company.{key} must be a list of sentences")
+    founded = company.get("founded")
+    if founded is not None and not isinstance(founded, date):
+        fail("company.founded must be a date such as 2027-01-15")
     budget = f.get("budget_eur") or {}
     lo, hi = budget.get("min", 0), budget.get("max")
     if not isinstance(lo, (int, float)) or (hi is not None and (not isinstance(hi, (int, float)) or hi < lo)):
