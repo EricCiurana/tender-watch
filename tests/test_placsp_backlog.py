@@ -40,7 +40,7 @@ def feed(monkeypatch):
     ]
     for i, entries in enumerate(content):
         pages[urls[i]] = page(entries, urls[i + 1])
-    monkeypatch.setattr(placsp, "_fixture_pages", lambda: None)
+    monkeypatch.setattr(placsp, "_fixture_pages", lambda feed="placsp": None)
     requested = []
 
     def get(url):

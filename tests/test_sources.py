@@ -163,3 +163,21 @@ def test_placsp_link_id():
 def test_only_official_hosts(url):
     with pytest.raises(http.SourceError):
         http.check_host(url)
+
+
+def test_aggregated_feed_has_its_own_ids():
+    res = placsp.fetch(None, 20, feed="aggregated")
+    t = res["entries"][0]
+    assert t["id"] == "PLACSP-AGR-90000101" and t["source"] == "PLACSP" and t["feed"] == "aggregated"
+    assert t["buyer_city"] == "Vilaexemple" and t["nuts"] == ["ES511"]
+    assert placsp.FEEDS["aggregated"]["url"].startswith("https://contrataciondelsectorpublico.gob.es/")
+    main = placsp.fetch(None, 20)["entries"]
+    assert all(e["feed"] == "placsp" and not e["id"].startswith("PLACSP-AGR-") for e in main)
+
+
+def test_both_placsp_domains_are_allowed():
+    from tender_watch import http
+    http.check_host(placsp.FEEDS["placsp"]["url"])
+    http.check_host("https://contrataciondelestado.es/sindicacion/x.atom")
+    with pytest.raises(http.SourceError):
+        http.check_host("https://contrataciondelsectorpublico.gob.es.evil.example/x")

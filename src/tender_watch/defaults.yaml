@@ -12,6 +12,11 @@ sources:
   placsp:
     enabled: true
     max_pages: 20        # 500 entries each; a normal day needs a few
+  placsp_aggregated:     # regional platforms (Catalonia...) sent to PLACSP
+    enabled: true
+    max_pages: 20
+  pscp:                  # Catalonia's platform (Generalitat, AMB, councils...)
+    enabled: true
   ted:
     enabled: true
 

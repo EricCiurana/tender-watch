@@ -4,6 +4,34 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] — 2026-12-20
+
+### Added
+- Catalonia's platform (PSCP), read directly from the Generalitat's open data:
+  every Catalan contracting authority (the Generalitat, the Barcelona
+  metropolitan area, councils, universities...). Calls for tenders still open,
+  in the profile's CPV codes; lots joined into one tender. On by default
+  (`sources.pscp`). `python -m tender_watch.pscp --check` shows what it holds.
+- PLACSP's aggregation feed: tenders that regional platforms and other
+  entities send to PLACSP. Own cursor and backlog; ids `PLACSP-AGR-<n>`; on by
+  default (`sources.placsp_aggregated`).
+- Duplicates across the three sources: TED copies, Catalan tenders also in the
+  aggregation feed, PLACSP tenders also in PSCP. The output lists each one
+  (`duplicates`: dropped, kept, exact or likely).
+- `python -m tender_watch.placsp --check`: what each PLACSP feed holds now, by
+  region and for Catalonia's main buyers, and the main feed's date on both
+  domains.
+- Daily scheduled task: `schedule.ps1` (no administrator rights), `engines\daily.ps1`
+  (log per day, notification with the summary), `engines\claude\set-token.ps1`
+  (long-lived token, or `-FromWinUpdateGuardian` to copy the one already saved).
+- The buyer's city in PLACSP tenders.
+
+### Changed
+- PLACSP feeds are read from `contrataciondelsectorpublico.gob.es`, the domain
+  Hacienda's open data pages give; the old domain stays allowed.
+- Run instructions (v0.4): report each source's state; PSCP tenders.
+- The demo has fictional Catalan tenders in PSCP and in the aggregation feed.
+
 ## [0.3.0] — 2026-12-09
 
 ### Added

@@ -1,8 +1,15 @@
 """Spain's Plataforma de Contratación del Sector Público (PLACSP), open data.
 
-The feed is Atom with CODICE extensions. The first page holds the newest
-changes (up to 500 entries); rel="next" leads to older ones. A tender appears
-again each time it changes, always with the same entry id.
+Two feeds, same format:
+- "placsp": tenders of the contracting authorities whose profile is on PLACSP
+  (the State, most regions and local authorities).
+- "aggregated": tenders that regional platforms and other entities publish
+  elsewhere and send to PLACSP (for example Catalonia's, with its local
+  authorities). Updated daily as well.
+
+Atom with CODICE extensions. The first page holds the newest changes (up to 500
+entries); rel="next" leads to older ones. A tender appears again each time it
+changes, always with the same entry id.
 """
 
 from __future__ import annotations
@@ -17,7 +24,24 @@ from . import http
 from .dedup import placsp_link_id
 from .config import DEMO_DIR, demo_mode
 
-FEED_URL = "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
+# Hacienda's open data pages give the feeds on PLACSP's newer domain.
+HOST = "contrataciondelsectorpublico.gob.es"
+OLD_HOST = "contrataciondelestado.es"
+FEEDS = {
+    "placsp": {
+        "url": f"https://{HOST}/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "label": "PLACSP",
+        "id_prefix": "PLACSP-",
+        "fixtures": "placsp*.atom",
+    },
+    "aggregated": {
+        "url": f"https://{HOST}/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+        "label": "PLACSP (plataformas agregadas)",
+        "id_prefix": "PLACSP-AGR-",
+        "fixtures": "aggregated*.atom",
+    },
+}
+FEED_URL = FEEDS["placsp"]["url"]
 
 A = "{http://www.w3.org/2005/Atom}"
 CAC = "{urn:dgpe:names:draft:codice:schema:xsd:CommonAggregateComponents-2}"
@@ -39,15 +63,15 @@ PROCEDURE = {
 CONTRACT_TYPE = {"1": "supplies", "2": "services", "3": "works"}
 
 
-def _fixture_pages() -> list[Path] | None:
+def _fixture_pages(feed: str = "placsp") -> list[Path] | None:
     folder = os.environ.get("TW_FIXTURES_DIR") or (str(DEMO_DIR) if demo_mode() else None)
     if folder is None:
         return None
-    return sorted(Path(folder).glob("placsp*.atom"))
+    return sorted(Path(folder).glob(FEEDS[feed]["fixtures"]))
 
 
-def _read(url: str, until: str | None, budget: int,
-          fixture_pages: list[Path] | None) -> tuple[list[dict[str, Any]], int, str | None, str | None]:
+def _read(url: str, until: str | None, budget: int, fixture_pages: list[Path] | None,
+          id_prefix: str = "PLACSP-") -> tuple[list[dict[str, Any]], int, str | None, str | None]:
     """Reads pages from `url` towards older ones, keeping entries updated after
     `until`. Stops at the first page that reaches `until` (on a first run, after
     one page), at the last page, or when `budget` pages are used.
@@ -67,7 +91,7 @@ def _read(url: str, until: str | None, budget: int,
         root = ET.fromstring(xml)
         if feed_updated is None:
             feed_updated = root.findtext(A + "updated")
-        page_entries = [parse_entry(e) for e in root.findall(A + "entry")]
+        page_entries = [parse_entry(e, id_prefix) for e in root.findall(A + "entry")]
         new = [e for e in page_entries if until is None or _after(e["updated"], until)]
         entries.extend(new)
         if until is None or len(new) < len(page_entries):
@@ -82,7 +106,7 @@ def _read(url: str, until: str | None, budget: int,
 
 
 def fetch(since: str | None, max_pages: int, backlog: list[dict[str, str]] | None = None,
-          read_after_gap: dict[str, str] | None = None) -> dict[str, Any]:
+          read_after_gap: dict[str, str] | None = None, feed: str = "placsp") -> dict[str, Any]:
     """Entries updated after `since` (ISO timestamp), newest first.
 
     When there are more new pages than `max_pages` (PLACSP was down and then
@@ -95,8 +119,9 @@ def fetch(since: str | None, max_pages: int, backlog: list[dict[str, str]] | Non
     Returns {"entries", "feed_updated", "pages", "truncated", "newest",
     "backlog", "read_after_gap", "backlog_pages"}.
     """
-    fixture_pages = _fixture_pages()
-    entries, pages, resume, feed_updated = _read(FEED_URL, since, max_pages, fixture_pages)
+    fixture_pages = _fixture_pages(feed)
+    prefix = FEEDS[feed]["id_prefix"]
+    entries, pages, resume, feed_updated = _read(FEEDS[feed]["url"], since, max_pages, fixture_pages, prefix)
     newest = max((e["updated"] for e in entries), key=_parse_time, default=since)
 
     pending = [{"url": resume, "until": since}] if resume and since else []
@@ -124,7 +149,7 @@ def fetch(since: str | None, max_pages: int, backlog: list[dict[str, str]] | Non
         if budget <= 0:
             left.append(gap)
             continue
-        older, used, again, _ = _read(gap["url"], gap["until"], budget, None)
+        older, used, again, _ = _read(gap["url"], gap["until"], budget, None, prefix)
         backlog_pages += used
         for e in older:
             known = after_gap.get(e["id"])
@@ -180,7 +205,7 @@ def _unique(values: list[str]) -> list[str]:
     return list(dict.fromkeys(v for v in values if v))
 
 
-def parse_entry(entry: ET.Element) -> dict[str, Any]:
+def parse_entry(entry: ET.Element, id_prefix: str = "PLACSP-") -> dict[str, Any]:
     folder = entry.find(EXT + "ContractFolderStatus")
     project = folder.find(CAC + "ProcurementProject") if folder is not None else None
     process = folder.find(CAC + "TenderingProcess") if folder is not None else None
@@ -244,8 +269,9 @@ def parse_entry(entry: ET.Element) -> dict[str, Any]:
     status_code = _text(folder, EXTB + "ContractFolderStatusCode")
 
     return {
-        "id": f"PLACSP-{entry_id}",
+        "id": f"{id_prefix}{entry_id}",
         "source": "PLACSP",
+        "feed": "aggregated" if id_prefix != "PLACSP-" else "placsp",
         "url": link.get("href") if link is not None else None,
         "placsp_link_id": placsp_link_id(link.get("href") if link is not None else None),
         "updated": entry.findtext(A + "updated"),
@@ -253,6 +279,7 @@ def parse_entry(entry: ET.Element) -> dict[str, Any]:
         "status": STATUS.get(status_code or "", f"unknown:{status_code}"),
         "title": _text(project, CBC + "Name") or entry.findtext(A + "title"),
         "buyer": _text(party, f"{CAC}Party/{CAC}PartyName/{CBC}Name"),
+        "buyer_city": _text(party, f"{CAC}Party/{CAC}PostalAddress/{CBC}CityName"),
         "contract_type": CONTRACT_TYPE.get(_text(project, CBC + "TypeCode") or "", "other"),
         "budget_eur": _amount(project),
         "estimated_value_eur": _float(_text(project.find(CAC + "BudgetAmount") if project is not None else None,
@@ -269,3 +296,77 @@ def parse_entry(entry: ET.Element) -> dict[str, Any]:
         "awarding_criteria": awarding,
         "documents": documents,
     }
+
+
+# Buyers to look for in `--check`: the Barcelona area and Catalonia's main ones.
+CHECK_BUYERS = [
+    "Generalitat de Catalunya", "Area Metropolitana de Barcelona", "Ajuntament de Barcelona", "Diputacio de Barcelona",
+    "Sabadell", "Terrassa", "Mataro", "Badalona", "Hospitalet", "Sant Cugat", "Granollers", "Cornella", "Girona",
+    "Lleida", "Tarragona", "Reus", "Barcelona Supercomputing", "Universitat",
+]
+
+
+def _main(argv: list[str] | None = None) -> int:
+    """Developer tool: what each PLACSP feed holds right now.
+
+    python -m tender_watch.placsp --check [--pages 2] [--find Sabadell Terrassa]
+
+    For each feed: when it was last updated (and, for the main one, on the old
+    domain too), how many entries the first pages hold and in which regions, and
+    how many come from the buyers looked for (by default, Catalonia's main ones).
+    """
+    import argparse
+    from collections import Counter
+
+    from .dedup import normalise
+
+    parser = argparse.ArgumentParser(prog="python -m tender_watch.placsp", description=_main.__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true", required=True)
+    parser.add_argument("--pages", type=int, default=2, help="pages per feed (500 entries each)")
+    parser.add_argument("--find", nargs="*", default=CHECK_BUYERS, help="buyer names to count")
+    args = parser.parse_args(argv)
+
+    old = FEEDS["placsp"]["url"].replace(HOST, OLD_HOST)
+    try:
+        old_updated = ET.fromstring(http.get(old)).findtext(A + "updated")
+    except (http.SourceError, ET.ParseError) as exc:
+        old_updated = f"not readable ({exc})"
+    print(f"Main feed on the old domain ({OLD_HOST}): updated {old_updated}\n")
+
+    for feed, spec in FEEDS.items():
+        print(f"== {spec['label']}\n   {spec['url']}")
+        try:
+            entries, pages, _, updated = _read(spec["url"], "2000-01-01T00:00:00+00:00", args.pages, None,
+                                               spec["id_prefix"])
+        except (http.SourceError, ET.ParseError) as exc:
+            print(f"   not readable: {exc}\n")
+            continue
+        open_now = [e for e in entries if e["status"] == "open"]
+        print(f"   updated {updated}; {len(entries)} entries in {pages} page(s), {len(open_now)} open for bids")
+        if entries:
+            times = sorted(e["updated"] for e in entries if e["updated"])
+            print(f"   changes from {times[0][:16]} to {times[-1][:16]}")
+        regions = Counter((e["nuts"][0][:4] if e["nuts"] else "?") for e in entries)
+        print("   by region (NUTS 2; ES51 = Catalonia): "
+              + ", ".join(f"{r} {n}" for r, n in regions.most_common(12)))
+        found = Counter()
+        examples: dict[str, str] = {}
+        for e in entries:
+            text = normalise(f"{e.get('buyer') or ''} {e.get('buyer_city') or ''}")
+            for name in args.find:
+                if normalise(name) in text:
+                    found[name] += 1
+                    examples.setdefault(name, f"{e.get('buyer')} - {(e.get('title') or '')[:60]}")
+        print("   buyers looked for:")
+        for name in args.find:
+            line = f"     {name:32} {found[name]:4}"
+            if name in examples:
+                line += f"   e.g. {examples[name]}"
+            print(line)
+        print()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

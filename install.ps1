@@ -124,3 +124,4 @@ Write-Host ''
 Write-Host "Tender Watch installed in $AgentHome"
 Write-Host 'Try the demo:  powershell -ExecutionPolicy Bypass -File .\engines\claude\run.ps1 -Demo'
 Write-Host "Your company:  copy $Profiles\example.yaml to <name>.yaml, edit it, and set 'profile: <name>' in settings.yaml"
+Write-Host 'Every day:     powershell -ExecutionPolicy Bypass -File .\schedule.ps1   (after engines\claude\set-token.ps1)'

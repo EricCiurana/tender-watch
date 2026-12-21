@@ -2,8 +2,10 @@
 .SYNOPSIS
     Runs one Tender Watch review with Claude Code, non-interactively.
 .DESCRIPTION
-    Uses your Claude Code sign-in (no API key). Claude may only use the
-    tenders MCP tools: everything else is denied.
+    Authentication: if engines\claude\set-token.ps1 saved a long-lived token, it
+    is used (needed for the daily scheduled task); otherwise your normal Claude
+    Code sign-in. No API key. Claude may only use the tenders MCP tools:
+    everything else is denied.
 .PARAMETER Demo
     Use the packaged demo snapshot (fictional company, real and fictional
     tenders) instead of today's official data. Saved as demo-<...>.
@@ -18,6 +20,7 @@ $ErrorActionPreference = 'Stop'
 
 $Workspace = Get-Workspace $Demo
 $McpConfig = Join-Path $Workspace 'mcp.json'
+$TokenFile = Join-Path $AgentHome 'secrets\claude-oauth-token.dpapi'
 if (-not (Test-Path $McpConfig)) { throw 'Tender Watch is not installed (or is outdated). Run install.ps1.' }
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { throw 'Claude Code (claude) is not installed or not on PATH.' }
 
@@ -29,9 +32,17 @@ if ($Demo) { Reset-Demo }
 
 Push-Location $Workspace
 try {
+    if (Test-Path $TokenFile) {
+        # Decrypted only for this process and its child; never written anywhere.
+        $secure = (Get-Content $TokenFile -Raw).Trim() | ConvertTo-SecureString
+        $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+        try { $env:CLAUDE_CODE_OAUTH_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
+        finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+    }
     & claude -p $prompt --mcp-config $McpConfig --strict-mcp-config --allowedTools $allowed --disallowedTools $denied
     exit $LASTEXITCODE
 }
 finally {
+    Remove-Item Env:CLAUDE_CODE_OAUTH_TOKEN -ErrorAction SilentlyContinue
     Pop-Location
 }

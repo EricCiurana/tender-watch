@@ -177,3 +177,51 @@ with their articles so the report says what to check, without pretending to be
 legal advice. Searching other EU countries (`filters.countries`) is a profile
 choice; their notices come with TED's Spanish translation of the title and the
 original language is shown.
+
+## 020 — Regional platforms through PLACSP's aggregation feed
+
+Catalan companies bid mostly to Catalan buyers (the Generalitat, the Barcelona
+metropolitan area, Sabadell, Terrassa, Mataró, Badalona...), which publish on
+their own regional platform, not on PLACSP. Rather than a connector per region,
+the agent reads PLACSP's second feed, where regional platforms and other
+entities send their notices: same Atom format, updated daily, so the same code
+reads it with its own cursor and backlog. Its tenders keep the source "PLACSP"
+(they are deduplicated against TED in the same way) with ids `PLACSP-AGR-<n>`.
+Which platforms send what is up to them; `python -m tender_watch.placsp --check`
+counts what arrives by region and for the main Catalan buyers, so coverage is
+measured instead of assumed. A direct connector to a regional platform's own open
+data is only worth it if this feed falls short: for Catalonia it did (022).
+
+Both feeds are read from `contrataciondelsectorpublico.gob.es`, the domain
+Hacienda's open data pages now give; `contrataciondelestado.es` stays allowed,
+as notices and documents still link to it. The check shows the main feed's date
+on both domains.
+
+## 021 — The daily task needs no administrator rights
+
+Unlike WinUpdate Guardian, Tender Watch changes nothing on the computer, so its
+scheduled task runs as the user with limited rights. It uses the same daily
+script pattern (log per day, notification with the summary, click to open the
+report) and the same long-lived Claude token stored with DPAPI. As both agents
+run as the same Windows user, `set-token.ps1 -FromWinUpdateGuardian` copies the
+encrypted token file instead of pasting the token again: it is never decrypted
+to the screen or the clipboard.
+
+## 022 — Catalonia's platform, read directly
+
+The first check of the aggregation feed (December 2026) answered the question
+of 020: in 850 entries, 758 were Andalusian and 14 Catalan, with none from the
+Generalitat, the Barcelona metropolitan area or councils such as Sabadell,
+Terrassa, Mataró or Badalona. So Catalonia's platform (PSCP) is read directly,
+from the Generalitat's open data portal (Socrata, dataset ybgg-dgi6), where all
+of Catalonia's contracting authorities publish. The query asks only for calls
+for tenders still open, published since the last run, in the profile's CPV
+codes (`starts_with`), so a day is a few requests. Rows of the same tender's
+lots are joined into one tender with lots. The data has no solvency or awarding
+criteria; the card links to the notice.
+
+The same tender can now arrive three ways. TED copies are dropped in favour of
+PLACSP or PSCP; a Catalan tender that also reaches PLACSP's aggregation feed is
+kept from PSCP, its source; a tender that PSCP takes from PLACSP is kept from
+PLACSP, which has more detail. Tenders of both Spanish platforms are remembered
+until their deadline, so a TED copy published days later is still recognised.

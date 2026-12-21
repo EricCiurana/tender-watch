@@ -1,7 +1,9 @@
-"""The same tender in PLACSP and TED.
+"""The same tender in two sources.
 
-Spanish tenders above the EU thresholds are published in both. PLACSP carries
-more detail (solvency thresholds, documents), so it wins.
+Spanish tenders above the EU thresholds are published in PLACSP (or Catalonia's
+PSCP) and in TED; some Catalan tenders also reach PLACSP's aggregation feed.
+The Spanish source carries more detail, so it wins over TED; PSCP wins over
+the aggregated copy of its own tenders.
 
 1. Exact: TED's link to the tender documents is often PLACSP's own deeplink,
    with the same idEvl as the PLACSP entry.
@@ -19,7 +21,8 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 BUYER_SIMILARITY = 0.85
 TITLE_SIMILARITY = 0.55
-PLACSP_HOSTS = {"contrataciondelestado.es", "www.contrataciondelestado.es"}
+PLACSP_HOSTS = {"contrataciondelestado.es", "www.contrataciondelestado.es",
+                "contrataciondelsectorpublico.gob.es", "www.contrataciondelsectorpublico.gob.es"}
 
 
 def placsp_link_id(url: str | None) -> str | None:
@@ -46,9 +49,11 @@ def _similar(a: str | None, b: str | None) -> float:
     return SequenceMatcher(None, normalise(a), normalise(b)).ratio()
 
 
-def find_duplicate(ted: dict[str, Any], others: list[dict[str, Any]]) -> tuple[dict[str, Any], str] | None:
-    """Returns (the PLACSP tender, "exact" or "likely"), or None."""
-    placsp = [o for o in others if o.get("source") == "PLACSP"]
+def find_duplicate(ted: dict[str, Any], others: list[dict[str, Any]],
+                   sources: tuple[str, ...] = ("PLACSP", "PSCP")) -> tuple[dict[str, Any], str] | None:
+    """The same tender published elsewhere: returns (that tender, "exact" or
+    "likely"), or None. Named for TED, but used for any pair of sources."""
+    placsp = [o for o in others if o.get("source") in sources and o.get("id") != ted.get("id")]
     if key := ted.get("placsp_link_id"):
         for other in placsp:
             if (other.get("placsp_link_id") or placsp_link_id(other.get("url"))) == key:

@@ -12,7 +12,11 @@ import urllib.request
 from typing import Any
 from urllib.parse import urljoin, urlparse
 
-ALLOWED_HOSTS = frozenset({"contrataciondelestado.es", "api.ted.europa.eu"})
+ALLOWED_HOSTS = frozenset({
+    "contrataciondelsectorpublico.gob.es", "contrataciondelestado.es",  # PLACSP
+    "analisi.transparenciacatalunya.cat",                               # Catalonia's open data (PSCP)
+    "api.ted.europa.eu",                                                # TED
+})
 MAX_BYTES = 30_000_000
 TIMEOUT_SECONDS = 90
 MAX_REDIRECTS = 5

@@ -16,7 +16,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from . import __version__, dedup, filters, placsp, state, ted, tracker
+from . import __version__, dedup, filters, placsp, pscp, state, ted, tracker
 from .config import demo_mode, home_dir, load_profile, load_settings, today
 from .http import SourceError
 
@@ -85,7 +85,8 @@ def _update_placsp_index(index: dict[str, Any], entries: Any, include: list[str]
     index = dict(index)
     for t in entries:
         if filters.relevant_cpvs(t["cpvs"], include, exclude):
-            index[t["id"]] = {"placsp_link_id": t.get("placsp_link_id"), "deadline": t.get("deadline"),
+            index[t["id"]] = {"source": t["source"], "placsp_link_id": t.get("placsp_link_id"),
+                              "deadline": t.get("deadline"),
                               "buyer": t.get("buyer"), "title": (t.get("title") or "")[:200],
                               "cpvs": t["cpvs"][:20], "indexed": now.isoformat()}
 
@@ -116,16 +117,24 @@ def find_new_tenders() -> dict[str, Any]:
     sources: list[dict[str, Any]] = []
     cursors = dict(st["cursors"])
     placsp_entries: list[dict[str, Any]] = []
+    pscp_entries: list[dict[str, Any]] = []
     ted_entries: list[dict[str, Any]] = []
 
-    if settings["sources"]["placsp"]["enabled"]:
+    # Both PLACSP feeds, each with its own cursor (and backlog after an outage).
+    # The main feed keeps the cursor names it had before the aggregated one existed.
+    for feed, setting, cursor in (("placsp", "placsp", "placsp"), ("aggregated", "placsp_aggregated", "aggregated")):
+        source_settings = settings["sources"].get(setting) or {}
+        if not source_settings.get("enabled"):
+            continue
+        label = placsp.FEEDS[feed]["label"]
         try:
-            res = placsp.fetch(st["cursors"].get("placsp"), settings["sources"]["placsp"]["max_pages"],
-                               st["cursors"].get("placsp_backlog"), st["cursors"].get("placsp_read_after_gap"))
-            placsp_entries = res["entries"]
-            cursors["placsp"] = res["newest"]
-            cursors["placsp_backlog"] = res["backlog"]
-            cursors["placsp_read_after_gap"] = res["read_after_gap"]
+            res = placsp.fetch(st["cursors"].get(cursor), source_settings.get("max_pages", 20),
+                               st["cursors"].get(f"{cursor}_backlog"), st["cursors"].get(f"{cursor}_read_after_gap"),
+                               feed=feed)
+            placsp_entries += res["entries"]
+            cursors[cursor] = res["newest"]
+            cursors[f"{cursor}_backlog"] = res["backlog"]
+            cursors[f"{cursor}_read_after_gap"] = res["read_after_gap"]
             age_hours = None
             if res["feed_updated"]:
                 updated = datetime.fromisoformat(res["feed_updated"])
@@ -135,13 +144,13 @@ def find_new_tenders() -> dict[str, Any]:
                 age_hours = round((reference - updated).total_seconds() / 3600, 1)
             stale = age_hours is not None and age_hours > settings["stale_after_hours"]
             sources.append(_source_status(
-                "PLACSP", True, feed_updated=res["feed_updated"], hours_since_update=age_hours,
-                stale=stale, pages_read=res["pages"] + res["backlog_pages"], entries_read=len(placsp_entries),
+                label, True, feed_updated=res["feed_updated"], hours_since_update=age_hours,
+                stale=stale, pages_read=res["pages"] + res["backlog_pages"], entries_read=len(res["entries"]),
                 # More changes than one run reads: the older ones come in the next runs.
                 catching_up=bool(res["backlog"]),
             ))
         except SourceError as exc:
-            sources.append(_source_status("PLACSP", False, error=str(exc)))
+            sources.append(_source_status(label, False, error=str(exc)))
 
     if settings["sources"]["ted"]["enabled"]:
         try:
@@ -155,6 +164,19 @@ def find_new_tenders() -> dict[str, Any]:
         except SourceError as exc:
             sources.append(_source_status("TED", False, error=str(exc)))
 
+    if (settings["sources"].get("pscp") or {}).get("enabled"):
+        try:
+            since = pscp.since_date(st["cursors"].get("pscp"), settings["first_run_days"], now)
+            res = pscp.fetch([str(c) for c in profile["filters"]["cpv_include"]], since, now)
+            pscp_entries = res["entries"]
+            cursors["pscp"] = now.isoformat()
+            sources.append(_source_status(
+                "PSCP (Catalunya)", True, searched_from=since.isoformat(), tenders_found=len(pscp_entries),
+                truncated=res["truncated"],
+            ))
+        except SourceError as exc:
+            sources.append(_source_status("PSCP (Catalunya)", False, error=str(exc)))
+
     # A PLACSP tender appears once per change: keep its latest version.
     latest: dict[str, dict[str, Any]] = {}
     for entry in placsp_entries:
@@ -165,7 +187,7 @@ def find_new_tenders() -> dict[str, Any]:
     tracked_changes = [t for t in latest.values() if t["id"] in seen]
     discarded: Counter[str] = Counter()
     candidates: list[dict[str, Any]] = []
-    for t in list(latest.values()) + ted_entries:
+    for t in list(latest.values()) + pscp_entries + ted_entries:
         if t["id"] in seen:
             continue
         reason, warnings = filters.check(t, profile, now)
@@ -179,29 +201,44 @@ def find_new_tenders() -> dict[str, Any]:
         t["days_left"] = (date.fromisoformat(t["deadline"][:10]) - now).days if t.get("deadline") else None
         candidates.append(t)
 
-    # TED copies of PLACSP tenders. TED often publishes days after PLACSP, so the
-    # PLACSP tenders in the profile's CPV codes are remembered until their
-    # deadline (also the ones the filters dropped or the model judged "none").
+    # The same tender in two sources. TED often publishes days after the Spanish
+    # platforms, so their tenders in the profile's CPV codes are remembered
+    # until their deadline (also the ones the filters dropped or the model
+    # judged "none").
     include = [str(c) for c in profile["filters"]["cpv_include"]]
     exclude = [str(c) for c in profile["filters"].get("cpv_exclude", [])]
-    index = _update_placsp_index(st.get("placsp_index", {}), latest.values(), include, exclude, now)
+    index = _update_placsp_index(st.get("placsp_index", {}), list(latest.values()) + pscp_entries,
+                                 include, exclude, now)
     tracked_rows = [
-        {"source": "PLACSP", "buyer": r.get("buyer"), "title": r.get("title"), "url": r.get("url"),
+        {"source": "PSCP" if str(r.get("id", "")).startswith("PSCP-") else "PLACSP",
+         "buyer": r.get("buyer"), "title": r.get("title"), "url": r.get("url"),
          "deadline": str(r.get("deadline") or ""), "cpvs": [], "id": r.get("id")}
-        for r in tracker.read_rows(name, settings["report_language"]) if str(r.get("id", "")).startswith("PLACSP-")
+        for r in tracker.read_rows(name, settings["report_language"])
+        if str(r.get("id", "")).startswith(("PLACSP-", "PSCP-"))
     ]
-    placsp_known = (list(latest.values()) + tracked_rows
-                    + [{"source": "PLACSP", "id": k, **v} for k, v in index.items() if k not in latest])
+    current = {t["id"] for t in list(latest.values()) + pscp_entries}
+    known = (list(latest.values()) + pscp_entries + tracked_rows
+             + [{"source": v.get("source", "PLACSP"), "id": k, **v} for k, v in index.items() if k not in current])
+    placsp_main = [t for t in latest.values() if t.get("feed") != "aggregated"]
     kept = []
     duplicates = []
     for t in candidates:
+        match, reason = None, None
         if t["source"] == "TED":
-            match = dedup.find_duplicate(t, placsp_known)
-            if match is not None:
-                twin, how = match
-                discarded["duplicate_of_placsp"] += 1
-                duplicates.append({"ted": t["id"], "placsp": twin["id"], "match": how})
-                continue
+            match, reason = dedup.find_duplicate(t, known), "duplicate_of_placsp"
+            if match and match[0].get("source") == "PSCP":
+                reason = "duplicate_of_pscp"
+        elif t.get("feed") == "aggregated":
+            # Catalan tenders that also reach PLACSP's aggregation feed: PSCP is the source.
+            match, reason = dedup.find_duplicate(t, known, sources=("PSCP",)), "duplicate_of_pscp"
+        elif t["source"] == "PSCP" and t.get("aggregated_into_pscp"):
+            # Tenders PSCP takes from PLACSP: PLACSP has more detail.
+            match, reason = dedup.find_duplicate(t, placsp_main, sources=("PLACSP",)), "duplicate_of_placsp"
+        if match is not None:
+            twin, how = match
+            discarded[reason] += 1
+            duplicates.append({"dropped": t["id"], "kept": twin["id"], "match": how})
+            continue
         kept.append(t)
     kept.sort(key=lambda t: (t.get("deadline") or "9999"))
 
@@ -215,6 +252,7 @@ def find_new_tenders() -> dict[str, Any]:
 
     def compact(t: dict[str, Any]) -> dict[str, Any]:
         c = {k: t.get(k) for k in ("id", "source", "url", "title", "buyer", "budget_eur", "estimated_value_eur",
+                                   "buyer_area", "language",
                                    "deadline", "days_left", "procedure", "contract_type", "places", "nuts",
                                    "relevant_cpvs", "warnings", "over_eu_threshold", "file_reference")}
         c["title"] = _clip(c["title"])
@@ -236,7 +274,7 @@ def find_new_tenders() -> dict[str, Any]:
         "sources": sources,
         "candidates": [compact(t) for t in kept],
         "discarded": dict(discarded),
-        "duplicates_of_placsp": duplicates,
+        "duplicates": duplicates,
         "tracked_changes": [{"id": t["id"], "title": _clip(t["title"]), "official_status": t["status"],
                              "deadline": t.get("deadline")} for t in tracked_changes],
         "notice": NOTICE,
@@ -346,7 +384,8 @@ def save_report(markdown: str, summary: str = "") -> dict[str, Any]:
 def build_server() -> MCPServer:
     server = MCPServer(
         name="tenders", version=__version__,
-        instructions="Finds public tenders that fit a company's profile, from PLACSP and TED, and keeps a tracking list.",
+        instructions=("Finds public tenders that fit a company's profile, from PLACSP (with the regional platforms "
+                      "aggregated into it), Catalonia's PSCP and TED, and keeps a tracking list."),
     )
     server.add_tool(get_profile, annotations=READ_ONLY)
     server.add_tool(find_new_tenders, annotations=READS_SOURCES)

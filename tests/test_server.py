@@ -29,7 +29,7 @@ def test_ted_copy_of_a_placsp_tender_is_dropped_by_its_link():
     result = server.find_new_tenders()
     ids = {c["id"] for c in result["candidates"]}
     assert "TED-999001-2026" not in ids
-    assert {"ted": "TED-999001-2026", "placsp": "PLACSP-90000001", "match": "exact"} in result["duplicates_of_placsp"]
+    assert {"dropped": "TED-999001-2026", "kept": "PLACSP-90000001", "match": "exact"} in result["duplicates"]
 
 
 def test_nothing_is_reported_twice():
@@ -130,3 +130,16 @@ def test_demo_reset_starts_the_demo_from_scratch(isolated):
     assert (isolated / "state" / "example.json").exists()
     assert not list((isolated / "tracking").glob("demo-*"))
     assert server.find_new_tenders()["candidates"]
+
+
+def test_the_aggregated_feed_has_its_own_cursor(isolated):
+    from tender_watch import state
+    result = server.find_new_tenders()
+    labels = [s["source"] for s in result["sources"]]
+    assert labels == ["PLACSP", "PLACSP (plataformas agregadas)", "TED", "PSCP (Catalunya)"]
+    # The demo's aggregated tender is also in PSCP, which is its source.
+    assert {"dropped": "PLACSP-AGR-90000101", "kept": "PSCP-ficticia-0000-0000-0000-000000000101",
+            "match": "likely"} in result["duplicates"]
+    server.save_report("# Informe", "resumen")
+    cursors = state.load("example")["cursors"]
+    assert cursors["aggregated"] == "2026-11-30T20:30:00.000+01:00" and cursors["placsp"]
