@@ -145,6 +145,10 @@ def _validate_profile(p: dict[str, Any], path: Path) -> None:
     for key, value in company_lists.items():
         if value is not None and not (isinstance(value, list) and all(isinstance(v, str) for v in value)):
             fail(f"company.{key} must be a list of sentences")
+    for key in ("similar_work_best_year_eur", "largest_similar_contract_eur"):
+        value = (p.get("solvency") or {}).get(key)
+        if value is not None and not isinstance(value, (int, float)):
+            fail(f"solvency.{key} must be an amount in euros, or null")
     if company.get("legal_form", "company") not in LEGAL_FORMS:
         fail(f"company.legal_form must be one of {sorted(LEGAL_FORMS)}")
     founded = company.get("founded")

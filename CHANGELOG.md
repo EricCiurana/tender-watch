@@ -4,6 +4,28 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] — 2026-12-21
+
+### Added
+- PSCP's full notice for each candidate (the JSON its website loads):
+  solvency thresholds in euros, whether the contract is harmonised, awarding
+  criteria with weights, bid languages, final guarantee, tender documents.
+- Solvency check in code: the thresholds against the profile's turnover and
+  similar work (`solvency_check`: meets, does_not_meet, unknown, or not
+  applicable to a new company outside harmonised contracts). For PSCP and
+  PLACSP. New optional profile field `solvency.similar_work_best_year_eur`.
+- PSCP sweep: on a profile's first run and then weekly, every tender still
+  open, whenever published, so that dynamic purchasing systems (SDA) and
+  framework agreements open for months or years are found.
+- `standing` (dynamic purchasing system, framework agreement), with its own
+  report section, "Standing opportunities".
+- `python -m tender_watch.pscp --check --open`: the sweep, with each
+  candidate's solvency check.
+
+### Changed
+- Run instructions (v0.6): how to report the solvency check, the full PSCP
+  notice and standing opportunities.
+
 ## [0.5.0] — 2026-12-21
 
 ### Added

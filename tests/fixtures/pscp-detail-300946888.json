@@ -1,0 +1,579 @@
+{
+ "versio": "1.0.0",
+ "codiExpedient": "006_26001719",
+ "idExpedient": "11d02b68-ffda-455e-9986-2ff66b62ef0f",
+ "dataPublicacioPlanificada": "2026-11-24T09:00:00.000Z",
+ "organ": {
+  "nom": "Institut de Cultura de Barcelona",
+  "nif": "P5890006I",
+  "direccioPostal": "La Rambla, 99",
+  "localitat": "Barcelona",
+  "web": "www.bcn.cat/barcelonacultura",
+  "telefon": "933161070",
+  "fax": "933161080",
+  "email": "serveis_juridicsICUB@bcn.cat",
+  "personesContacte": [
+   {}
+  ],
+  "observacions": {
+   "ca": "Les licitacions publicades abans de l'1 de juny de 2016 s'han de consultar en: \rhttps://www.bcn.cat/perfildecontractant\r"
+  },
+  "horari": {},
+  "organContractacioId": 16054009
+ },
+ "publicacio": {
+  "fase": {
+   "id": 1000040,
+   "ca": "Anunci de licitació",
+   "es": "Anuncio de licitación",
+   "en": "Tender announcement",
+   "oc": "Anóncia de licitacion"
+  },
+  "expedientId": "11d02b68-ffda-455e-9986-2ff66b62ef0f",
+  "teLots": false,
+  "dadesBasiquesPublicacio": {
+   "fasePublicacio": {
+    "id": 1000040,
+    "ca": "Anunci de licitació",
+    "es": "Anuncio de licitación",
+    "en": "Tender announcement",
+    "oc": "Anóncia de licitacion"
+   },
+   "normativaAplicable": {
+    "id": 1008186,
+    "ca": "LCSP (contractes del sector públic)",
+    "en": "LCSP (public sector contracts)",
+    "oc": "LCSP (contractes deth sector public)"
+   },
+   "codiExpedient": "006_26001719",
+   "denominacio": {
+    "ca": "Contracte de servei d’oficina tècnica especialitzada en la planificació, coordinació i seguiment de projectes web, aplicacions i altres serveis digitals adreçats a la ciutadania, i suport a la definició de solucions tecnològiques en l’àmbit digital, amb mesures de contractació pública sostenible"
+   },
+   "descripcio": {
+    "ca": "Les prestacions consisteixen en el servei d’oficina tècnica especialitzada per donar suport a la planificació, coordinació i seguiment dels projectes web impulsats per l’Institut de Cultura de Barcelona (ICUB), així com per aportar capacitat d’anàlisi i suport tècnic en la definició de solucions tecnològiques en l’àmbit digital."
+   },
+   "observacions": {},
+   "tipusPublicacioExpedient": {
+    "id": 1000000,
+    "ca": "Contracte",
+    "en": "Contract",
+    "oc": "Contracte"
+   },
+   "tipusTramitacio": {
+    "id": 470,
+    "ca": "Ordinària",
+    "es": "Ordinaria",
+    "en": "Ordinary",
+    "oc": "Ordinària"
+   },
+   "tipusContracte": {
+    "id": 393,
+    "ca": "Serveis",
+    "es": "Servicios",
+    "en": "Services",
+    "oc": "Servicis"
+   },
+   "procedimentAdjudicacio": {
+    "id": 401,
+    "ca": "Obert",
+    "es": "Abierto",
+    "en": "Open",
+    "oc": "Dubèrt"
+   },
+   "publicacioAgregada": false,
+   "accesExclusiu": false,
+   "tipusOfertaElectronica": {
+    "id": 11386,
+    "ca": "Altres",
+    "es": "Otros",
+    "en": "Others",
+    "oc": "D’auti"
+   },
+   "descripcioAltres": {
+    "ca": "Portal de Contractació Electrònica de l'Ajuntament de Barcelona\nhttps://licitacions.bcn.cat/"
+   },
+   "compraPublicaInnovacio": false,
+   "compraPublicaPrecomercial": false,
+   "contracteMixt": false,
+   "justificacioTramitacioUrgencia": {}
+  },
+  "dadesPublicacio": {
+   "pressupostLicitacio": 57953.8,
+   "observacions": {},
+   "contracteHarmonitzat": true,
+   "dataTerminiPresentacioOSolicitud": "2026-12-28T11:00:00.000Z",
+   "adrecaElectronicaPresentacioOfertes": {},
+   "preveuenModificacionsAlsPlecs": true,
+   "preveuenProrroguesAlsPlecs": true,
+   "informacioComplementariaProrroga": {
+    "ca": "Segons clàusula 3 del PCAP"
+   },
+   "informacioComplementariaModificacio": {
+    "ca": "Segons clàusula 21 del PCAP"
+   },
+   "valorEstimatContracte": 278178.24,
+   "iva": 21,
+   "varisTipusIva": false,
+   "pressupostBaseLicitacioAmbIva": 70124.1,
+   "acpAplicable": true,
+   "justificacioProcedimentUtilitzat": {},
+   "plecsDeClausulesAdministratives": {
+    "ca": [
+     {
+      "id": 302826009,
+      "titol": "006_26001719 PCAP.pdf",
+      "hash": "E8190E4A7D8E7BD2CB13D6FB2B32D99A",
+      "idioma": "ca",
+      "mida": 1242533
+     }
+    ],
+    "es": [],
+    "en": [],
+    "oc": []
+   },
+   "plecsDePrescripcionsTecniques": {
+    "ca": [
+     {
+      "id": 302826013,
+      "titol": "006_26001719 PPT.pdf",
+      "hash": "5B3033364B2C3E6B5036D7301CFB97A9",
+      "idioma": "ca",
+      "mida": 328704
+     }
+    ],
+    "es": [],
+    "en": [],
+    "oc": []
+   },
+   "memoriaJustificativaContracte": {
+    "ca": [
+     {
+      "id": 302826015,
+      "titol": "006_26001719 InformeNecessitat.pdf",
+      "hash": "2E6C2DA12A0B069ABA5982B3C429361F",
+      "idioma": "ca",
+      "mida": 434683
+     }
+    ],
+    "es": [],
+    "en": [],
+    "oc": []
+   },
+   "documentsAprovacio": {
+    "ca": [
+     {
+      "id": 302826017,
+      "titol": "006_26001719 ResolucioAprovacio.pdf",
+      "hash": "E1E40CE8553FEA62F9A48BC04F83A63C",
+      "idioma": "ca",
+      "mida": 9786
+     }
+    ],
+    "es": [],
+    "en": [],
+    "oc": []
+   },
+   "altresDocuments": {
+    "ca": [
+     {
+      "id": 302830451,
+      "titol": "006_26001719 DEUC.pdf",
+      "hash": "343A0F29945B7AAEAEF92963F0360817",
+      "idioma": "ca",
+      "mida": 84138
+     },
+     {
+      "id": 302830452,
+      "titol": "006_26001719 DEUC.xml",
+      "hash": "8D4C157A4D831B569F048FBE8150A702",
+      "idioma": "ca",
+      "mida": 139297
+     }
+    ],
+    "es": [],
+    "en": [],
+    "oc": []
+   },
+   "seleccioLlenguesRedactarOfertes": {
+    "ca": true,
+    "es": true,
+    "en": true,
+    "oc": true
+   },
+   "justificacioNoExistenciaLots": {
+    "id": 1008190,
+    "ca": "Art.99.3 b) El fet que la realització independent de les diverses prestacions compreses en l’objecte el contracte en dificulti l’execució correcta des del punt de vista tècnic; o bé que el risc per a l’execució correcta del contracte procedeixi de la naturalesa del seu objecte, en implicar la necessitat de coordinar l’execució de les diferents prestacions, qüestió que es podria veure impossibilitada per la seva divisió en lots i l’execució per una pluralitat de contractistes diferents. Tots dos aspectes, si s’escau, s’han de justificar degudament en l’expedient",
+    "en": "Art. 99.3.b) The fact that the independent performance of the various services indicated as the purpose of the contract hinders their correct implementation from a technical point of view; or that the risk for the correct implementation of the contract comes from the nature of its purpose, since it involves the need to coordinate the implementation of the various services, an issue that could be made impossible by its division into lots and being undertaken by a plurality of different contractors. Both aspects, if applicable, must be duly justified in the file",
+    "oc": "Art.99.3 b) Er hèt qu'era realizacion independenta des diuèrses prestacions comprenudes en er objècte eth contracte ne dificulte era execucion corrècta dempús deth punt d'enguarda tecnic; o plan qu'eth risc entara execucion corrècta deth contracte provengue dera natura deth sòn objècte, en implicar eth besonh de coordinar era execucion des diferentes prestacions, ahèr que se poirie veir impossibilitada pera sua division en lòts e era execucion per ua pluralitat de contractistes diferenti. Toti dus aspèctes, se s’esquèr, les cau justificar degudaments en expedient"
+   },
+   "contracteRelacionatFinanciatFonsUnioEuropea": false,
+   "divisioEnLots": {
+    "id": 1008401,
+    "ca": "Sense lots"
+   },
+   "motiuContracteNoInformatLots": {},
+   "contractacioConjunta": false,
+   "peuRecurs": {
+    "ca": "Segons clàusula 28 del PCAP"
+   },
+   "adrecaPresentacioRecurs": {},
+   "elementsCondicionsOfertesIntegradores": {}
+  },
+  "dadesPublicacioLot": [
+   {
+    "ultimaObertura": {
+     "dataObertura": "2026-12-28T12:00:00.000Z",
+     "lloc": {},
+     "descripcio": {},
+     "personesAutoritzades": {},
+     "dataOberturaText": {},
+     "sobre": {}
+    },
+    "pressupostLicitacio": 57953.8,
+    "publicacioExpedientId": 300946888,
+    "denominacioExpedientReferencia": {},
+    "iva": 21,
+    "pressupostBaseLicitacioAmbIva": 70124.1,
+    "varisTipusIva": false,
+    "valorEstimat": 278178.24,
+    "canonExplotacio": {},
+    "calendariEstimatPerPublicacioAnuncisUlterior": {},
+    "llocExecucio": {
+     "codiNuts": "ES511",
+     "ca": "Barcelona",
+     "es": "Barcelona",
+     "en": "Barcelona",
+     "oc": "null"
+    },
+    "duradaTermini": {
+     "anys": 1,
+     "observacions": {
+      "ca": "Segons clàusula 3 del PCAP."
+     }
+    },
+    "condicionsExecucio": [
+     {
+      "tipusCondicioExecucio": {
+       "id": 1008183,
+       "ca": "Condicions especials tipus Social",
+       "es": "Condiciones especiales tipo Social",
+       "en": "Special social type conditions",
+       "oc": "Condicions especiaus tipe Sociau"
+      },
+      "subtipusCondicioExecucio": {
+       "id": 1600849,
+       "ca": "Condicions laborals",
+       "es": "Condiciones laborales",
+       "en": "Working conditions",
+       "oc": "Condicions laboraus"
+      },
+      "descripcio": {
+       "ca": "Segons clàusula 20.1 del PCAP"
+      }
+     }
+    ],
+    "oberturaSobres": [
+     {
+      "dataObertura": "2026-12-28T12:00:00.000Z",
+      "lloc": {},
+      "descripcio": {},
+      "personesAutoritzades": {},
+      "dataOberturaText": {},
+      "sobre": {}
+     }
+    ],
+    "prorroguesPrevistes": true,
+    "informacioProrrogaComplementaria": {
+     "ca": "Segons clàusula 3 del PCAP"
+    },
+    "modificacioPrevista": true,
+    "informacioModificacioComplementaria": {
+     "ca": "Segons clàusula 21 del PCAP"
+    },
+    "acceptaVariants": false,
+    "elementsVariants": {},
+    "garantiaProvisional": false,
+    "garantiaDefinitiva": true,
+    "importGarantiaDefinitiva": 2899.2,
+    "garantiaComplementaria": false,
+    "reservaSocial": false,
+    "frequenciaContractesAdjudicar": {},
+    "justificacioAcordMarc": {},
+    "solvenciesTecniques": [
+     {
+      "criteriSolvencia": {
+       "id": 1008242,
+       "ca": "Relació serveis o treballs efectuats de la mateixa naturalesa en el curs de com a màxim els últims tres anys",
+       "en": "List of services or work of the same nature carried out during the last three years at most",
+       "oc": "Relacion servicis o trabalhs efectuadi dera madeisha natura en cors de coma maximom es darrèri tres ans"
+      },
+      "valorMinimExigit": {
+       "ca": "333.813,89 €"
+      },
+      "mitjaAcreditacio": {
+       "id": 1008253,
+       "ca": "Certificats o declaracions de bona execució",
+       "en": "Certificates or declarations of good quality production",
+       "oc": "Certificats o declaracions de bona execucion"
+      },
+      "descripcioCriteriSolvencia": {},
+      "descripcioMitjaAcreditacio": {}
+     },
+     {
+      "criteriSolvencia": {
+       "id": 1008243,
+       "ca": "Personal tècnic o unitats tècniques",
+       "en": "Technical staff or technical units",
+       "oc": "Personau tecnic o unitats tecniques"
+      },
+      "valorMinimExigit": {
+       "ca": "Segons clàusula 7.10.2. del PCAP"
+      },
+      "mitjaAcreditacio": {
+       "id": 1008254,
+       "ca": "Indicació del personal tècnic que participarà en el contracte, especialment l’encarregat del control de qualitat",
+       "en": "Indication of the technical staff who will participate in the contract, especially the quality control manager",
+       "oc": "Indicacion deth personau tecnic que participarà en contracte, mès que mès er encargat deth contraròtle de qualitat"
+      },
+      "descripcioCriteriSolvencia": {},
+      "descripcioMitjaAcreditacio": {}
+     }
+    ],
+    "solvenciesEconomiques": [
+     {
+      "criteriSolvencia": {
+       "id": 1008218,
+       "ca": "Volum anual de negocis",
+       "en": "Annual volume of business",
+       "oc": "Volum annau de negòcis"
+      },
+      "valorMinimExigit": {
+       "ca": "417.267,36 €"
+      },
+      "mitjaAcreditacio": {
+       "id": 1008226,
+       "ca": "Comptes anuals",
+       "en": "Annual accounts",
+       "oc": "Compdes annaus"
+      },
+      "descripcioCriteriSolvencia": {},
+      "descripcioMitjaAcreditacio": {}
+     }
+    ],
+    "classificacionsEmpresarials": [],
+    "criteriSeleccioNombreCandidats": {},
+    "nomParticipantsConsiderat": {},
+    "criterisSeleccioParticipants": {},
+    "descripcioPagamentsParticipants": {},
+    "condicionsParticipacio": {
+     "criterisRelatiusSituacioPersonalOperadorsEconomicsExecucio": {}
+    },
+    "teDiversosCriterisAdjudicacio": true,
+    "criterisAdjudicacio": [
+     {
+      "index": 0,
+      "criteri": {
+       "id": 1008427,
+       "ca": "Preu"
+      },
+      "ponderacio": 25,
+      "observacions": {
+       "ca": "Segons clàusula 10.4. del PCAP"
+      },
+      "desglossament": [
+       {
+        "tipusCriteri": {
+         "id": 1008359,
+         "ca": "Preu",
+         "es": "Precio",
+         "en": "Price",
+         "oc": "Prètz"
+        },
+        "puntuacio": 25,
+        "descripcioCriteri": {
+         "ca": "Criteri C1. Oferta econòmica"
+        },
+        "identificador": "1155684754053041"
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "criteri": {
+       "id": 1008428,
+       "ca": "Resta de criteris de valoració automàtica"
+      },
+      "ponderacio": 30,
+      "observacions": {
+       "ca": "Segons clàusula 10.4. del PCAP"
+      },
+      "desglossament": [
+       {
+        "tipusCriteri": {
+         "id": 1008373,
+         "ca": "Altres criteris qualitatius",
+         "es": "Otros criterios cualitativos",
+         "en": "Other qualitative criteria",
+         "oc": "D’auti critèris qualitatius"
+        },
+        "puntuacio": 10,
+        "descripcioCriteri": {
+         "ca": "Criteri C2. Millora en els mecanismes de seguiment dels projectes"
+        },
+        "identificador": "1155684754054750"
+       },
+       {
+        "tipusCriteri": {
+         "id": 1008373,
+         "ca": "Altres criteris qualitatius",
+         "es": "Otros criterios cualitativos",
+         "en": "Other qualitative criteria",
+         "oc": "D’auti critèris qualitatius"
+        },
+        "puntuacio": 10,
+        "descripcioCriteri": {
+         "ca": "Criteri C3. Millora en la periodicitat i detall del reporting"
+        },
+        "identificador": "1155684754054945"
+       },
+       {
+        "tipusCriteri": {
+         "id": 1008373,
+         "ca": "Altres criteris qualitatius",
+         "es": "Otros criterios cualitativos",
+         "en": "Other qualitative criteria",
+         "oc": "D’auti critèris qualitatius"
+        },
+        "puntuacio": 10,
+        "descripcioCriteri": {
+         "ca": "Criteri C4. Millora en la gestió de riscos i incidències"
+        },
+        "identificador": "1155684754055073"
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "criteri": {
+       "id": 1008429,
+       "ca": "Criteris de valoració sotmesos a judici de valor",
+       "es": "Criterios de valoración sometidos a juicio de valor",
+       "en": "Valuation criteria subject to value judgment",
+       "oc": "Critèris d'avaloracion sometudi a jutjament de valor"
+      },
+      "ponderacio": 45,
+      "observacions": {
+       "ca": "Segons clàusula 10.3 del PCAP."
+      },
+      "desglossament": [
+       {
+        "tipusCriteri": {
+         "id": 1008373,
+         "ca": "Altres criteris qualitatius",
+         "es": "Otros criterios cualitativos",
+         "en": "Other qualitative criteria",
+         "oc": "D’auti critèris qualitatius"
+        },
+        "puntuacio": 15,
+        "descripcioCriteri": {
+         "ca": "Criteri B1. Proposta metodològica i d’organització del servei."
+        },
+        "identificador": "1155684754056010"
+       },
+       {
+        "tipusCriteri": {
+         "id": 1008373,
+         "ca": "Altres criteris qualitatius",
+         "es": "Otros criterios cualitativos",
+         "en": "Other qualitative criteria",
+         "oc": "D’auti critèris qualitatius"
+        },
+        "puntuacio": 15,
+        "descripcioCriteri": {
+         "ca": "Criteri B2. Proposta de coordinació i governança del servei."
+        },
+        "identificador": "1155684754056113"
+       },
+       {
+        "tipusCriteri": {
+         "id": 1008373,
+         "ca": "Altres criteris qualitatius",
+         "es": "Otros criterios cualitativos",
+         "en": "Other qualitative criteria",
+         "oc": "D’auti critèris qualitatius"
+        },
+        "puntuacio": 15,
+        "descripcioCriteri": {
+         "ca": "Criteri B3. Proposta tècnica en definició de solucions digitals."
+        },
+        "identificador": "1155684754056200"
+       }
+      ]
+     }
+    ],
+    "cpvPrincipal": {
+     "codi": "72220000-3",
+     "ca": "Serveis d'assessorament en sistemes i consultoria tècnica",
+     "es": "Servicios de consultoría en sistemas y consultoría técnica",
+     "en": "Systems and technical consultancy services",
+     "oc": "Servicis d'assessorament en sistèmes e consultoria tecnica"
+    },
+    "cpvsSecundaris": [],
+    "revisioPreus": {
+     "id": 1008438,
+     "ca": "No prevista revisió de preus"
+    },
+    "preuUnitari": true,
+    "prescripcionsTecniquesSocials": false,
+    "prescripcionsTecniquesAmbientals": false,
+    "llistatPrescripcionsTecniquesSocials": []
+   }
+  ],
+  "dadesExpedient": {
+   "idiomaPerDefecte": {
+    "id": 1000031,
+    "ca": "Català",
+    "es": "Catalan",
+    "en": "Catalan",
+    "oc": "Catalan"
+   },
+   "expedientId": "11d02b68-ffda-455e-9986-2ff66b62ef0f",
+   "lleiAssociada": "Llei 2017/2019",
+   "noAdmetrePreguntes": false,
+   "esPublicacioAntiga": false,
+   "esReduit": false
+  },
+  "publicacionsOficials": [
+   {
+    "tipus": {
+     "id": 35002,
+     "ca": "DOUE",
+     "en": "OJEU",
+     "oc": "DOUE"
+    },
+    "url": "https://enotices2.ted.europa.eu/e55363d5-1ef4-4269-9c4f-14ebd6bb6523",
+    "dataPublicacio": "2026-11-23T23:00:00.000Z",
+    "dataTramesaTED": "2026-11-23T07:46:00.000Z",
+    "procedureId": "720474af-67b5-4fa0-b96a-106c3cd72fbe",
+    "noticeId": "9a4532d2-6b0d-4742-b625-4476a1dd21b1"
+   }
+  ],
+  "motiuEsmena": {}
+ },
+ "dataPublicacioReal": "2026-11-24T09:02:10.453Z",
+ "dadesExpedient": {
+  "idiomaPerDefecte": {
+   "id": 1000031,
+   "ca": "Català",
+   "es": "Catalan",
+   "en": "Catalan",
+   "oc": "Catalan"
+  },
+  "expedientId": "11d02b68-ffda-455e-9986-2ff66b62ef0f",
+  "lleiAssociada": "Llei 2017/2019",
+  "noAdmetrePreguntes": false,
+  "esPublicacioAntiga": false,
+  "tipusOfertaElectronica": 11386,
+  "esReduit": false
+ }
+}

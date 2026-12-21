@@ -10,11 +10,13 @@ profile, and writes a report with one card per tender: what is being bought, by
 whom, budget, deadline, and how well it fits. A tracking list keeps every
 tender found, with a status the team edits (interesting, discarded, bidding).
 
-> **Status:** v0.5 — PLACSP (its own feed and the regional platforms aggregated
+> **Status:** v0.6 — PLACSP (its own feed and the regional platforms aggregated
 > into it), Catalonia's PSCP, and TED (Spain or the whole EU); exact
 > filters in code, including keywords for broad CPV codes; fit assessed by the
 > model against the profile, its red lines and, for new companies, the solvency
-> rules that apply to them; profiles for companies or for one person;
+> rules that apply to them; for Catalan tenders, the solvency thresholds
+> checked in code against the profile and standing opportunities (dynamic
+> purchasing systems); profiles for companies or for one person;
 > daily report, Excel tracking list, and a daily scheduled task for several
 > profiles with a Windows notification each.
 
@@ -74,7 +76,7 @@ Catalonia's main buyers:
 
 ```powershell
 & "$env:LOCALAPPDATA\tender-watch\venv\Scripts\python.exe" -m tender_watch.placsp --check
-& "$env:LOCALAPPDATA\tender-watch\venv\Scripts\python.exe" -m tender_watch.pscp --check --days 7
+& "$env:LOCALAPPDATA\tender-watch\venv\Scripts\python.exe" -m tender_watch.pscp --check --open   # everything still open
 ```
 
 ### Every day
@@ -108,8 +110,9 @@ Tests run offline on the packaged demo data and fail if anything touches the net
 - Regional platforms other than Catalonia's reach the agent only through
   PLACSP's aggregation feed, as far as they send their notices to it:
   `python -m tender_watch.placsp --check` shows what arrives.
-- PSCP's open data has no solvency or awarding criteria: the card links to the
-  notice.
+- Solvency thresholds in euros are checked in code for PSCP (from each
+  tender's full notice) and PLACSP. TED gives no thresholds: the card says to
+  check the tender documents.
 - TED only covers tenders above the EU thresholds. The same tender is often in
   both sources. When TED links to the PLACSP tender, the match is exact;
   otherwise it is matched by buyer, deadline and title, which can occasionally
@@ -132,6 +135,7 @@ Tests run offline on the packaged demo data and fail if anything touches the net
 | 0.3 | Real company profiles: the whole EU, keywords for broad CPV codes, red lines, new companies |
 | 0.4 | Catalonia's platform (PSCP) and PLACSP's aggregation feed; duplicates across sources; daily scheduled task and notification |
 | 0.5 | Several daily profiles; profiles for one person (self-employed consultant) |
+| 0.6 | PSCP's full notices; solvency checked in code; weekly sweep for standing opportunities (dynamic purchasing systems) |
 | next | Decided with the data of the daily runs: a weekly report of who wins contracts in the profile's field; the company's legal purpose and reserved contracts; reading the tender documents (pliegos) |
 | later | Regional platforms |
 

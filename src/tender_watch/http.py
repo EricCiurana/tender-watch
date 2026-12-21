@@ -15,6 +15,7 @@ from urllib.parse import urljoin, urlparse
 ALLOWED_HOSTS = frozenset({
     "contrataciondelsectorpublico.gob.es", "contrataciondelestado.es",  # PLACSP
     "analisi.transparenciacatalunya.cat",                               # Catalonia's open data (PSCP)
+    "contractaciopublica.cat",                                          # PSCP's full notices (JSON)
     "api.ted.europa.eu",                                                # TED
 })
 MAX_BYTES = 30_000_000

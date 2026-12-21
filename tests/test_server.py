@@ -143,3 +143,12 @@ def test_the_aggregated_feed_has_its_own_cursor(isolated):
     server.save_report("# Informe", "resumen")
     cursors = state.load("example")["cursors"]
     assert cursors["aggregated"] == "2026-11-30T20:30:00.000+01:00" and cursors["placsp"]
+
+
+def test_pscp_candidates_get_the_full_notice_and_a_solvency_check(isolated):
+    result = server.find_new_tenders()
+    t = next(c for c in result["candidates"] if c["id"] == "PSCP-ficticia-0000-0000-0000-000000000102")
+    assert t["harmonised"] is False and t["final_guarantee_eur"] == 4750.0
+    assert [(r["required_eur"], r["result"]) for r in t["solvency_check"]] == [(142500.0, "meets"), (66500.0, "meets")]
+    pscp_status = next(s for s in result["sources"] if s["source"] == "PSCP (Catalunya)")
+    assert pscp_status["sweep_of_all_open"] is True

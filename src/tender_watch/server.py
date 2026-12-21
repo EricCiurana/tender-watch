@@ -16,7 +16,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from . import __version__, dedup, filters, placsp, pscp, state, ted, tracker
+from . import __version__, dedup, filters, placsp, pscp, solvency, state, ted, tracker
 from .config import demo_mode, home_dir, load_profile, load_settings, today
 from .http import SourceError
 
@@ -76,6 +76,7 @@ def _source_status(name: str, ok: bool, **details: Any) -> dict[str, Any]:
 
 
 PLACSP_INDEX_DAYS = 60  # for tenders without a deadline
+DETAIL_LIMIT = 40       # PSCP full notices read per run
 
 
 def _update_placsp_index(index: dict[str, Any], entries: Any, include: list[str], exclude: list[str],
@@ -166,13 +167,19 @@ def find_new_tenders() -> dict[str, Any]:
 
     if (settings["sources"].get("pscp") or {}).get("enabled"):
         try:
-            since = pscp.since_date(st["cursors"].get("pscp"), settings["first_run_days"], now)
+            # A sweep (first run, then weekly) asks for every tender still open,
+            # whenever it was published: dynamic purchasing systems stay open for years.
+            last_sweep = st["cursors"].get("pscp_sweep")
+            sweep = last_sweep is None or (now - date.fromisoformat(last_sweep)).days >= pscp.SWEEP_DAYS
+            since = None if sweep else pscp.since_date(st["cursors"].get("pscp"), settings["first_run_days"], now)
             res = pscp.fetch([str(c) for c in profile["filters"]["cpv_include"]], since, now)
             pscp_entries = res["entries"]
             cursors["pscp"] = now.isoformat()
+            if sweep:
+                cursors["pscp_sweep"] = now.isoformat()
             sources.append(_source_status(
-                "PSCP (Catalunya)", True, searched_from=since.isoformat(), tenders_found=len(pscp_entries),
-                truncated=res["truncated"],
+                "PSCP (Catalunya)", True, searched_from=since.isoformat() if since else None,
+                sweep_of_all_open=sweep, tenders_found=len(pscp_entries), truncated=res["truncated"],
             ))
         except SourceError as exc:
             sources.append(_source_status("PSCP (Catalunya)", False, error=str(exc)))
@@ -242,6 +249,19 @@ def find_new_tenders() -> dict[str, Any]:
         kept.append(t)
     kept.sort(key=lambda t: (t.get("deadline") or "9999"))
 
+    # PSCP's full notice for each candidate (solvency thresholds, criteria,
+    # documents), then the solvency check in code, for every source with thresholds.
+    details = 0
+    for t in kept:
+        if t["source"] == "PSCP" and details < DETAIL_LIMIT:
+            details += 1
+            try:
+                if not pscp.enrich(t):
+                    t["warnings"] = t.get("warnings", []) + ["full_notice_unavailable"]
+            except SourceError:
+                t["warnings"] = t.get("warnings", []) + ["full_notice_unavailable"]
+        t["solvency_check"] = solvency.check(t, profile, now)
+
     _run.clear()
     _run.update({
         "profile": name, "language": settings["report_language"], "cursors": cursors, "placsp_index": index,
@@ -252,7 +272,9 @@ def find_new_tenders() -> dict[str, Any]:
 
     def compact(t: dict[str, Any]) -> dict[str, Any]:
         c = {k: t.get(k) for k in ("id", "source", "url", "title", "buyer", "budget_eur", "estimated_value_eur",
-                                   "buyer_area", "language",
+                                   "buyer_area", "language", "standing", "harmonised", "bid_languages",
+                                   "final_guarantee_eur", "classification_required", "submission",
+                                   "solvency_check",
                                    "deadline", "days_left", "procedure", "contract_type", "places", "nuts",
                                    "relevant_cpvs", "warnings", "over_eu_threshold", "file_reference")}
         c["title"] = _clip(c["title"])

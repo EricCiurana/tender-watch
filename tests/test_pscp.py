@@ -31,3 +31,17 @@ def test_phases_and_procedures():
     t = pscp.group([row])[0]
     assert t["status"] == "evaluation" and t["procedure"] == "unknown:Associació per a la innovació"
     assert t["contract_type"] == "works" and t["cpvs"] == ["73100000"] and t["nuts"] == ["ES51"]
+
+
+def test_categories_with_their_own_ids_are_one_tender():
+    link = {"url": "https://contractaciopublica.cat/ca/detall-publicacio/abc/300586071"}
+    rows = [
+        {"id_intern": "a1", "enllac_publicacio": link, "denominacio": "Sistema Dinàmic d'Adquisició de serveis",
+         "objecte_contracte": "Categoria 1: innovació", "fase_publicacio": "Anunci de licitació", "codi_cpv": "72220000-3"},
+        {"id_intern": "b2", "enllac_publicacio": link, "denominacio": "Sistema Dinàmic d'Adquisició de serveis",
+         "objecte_contracte": "Categoria 2: transformació digital", "fase_publicacio": "Anunci de licitació",
+         "codi_cpv": "79411000-8"},
+    ]
+    [t] = pscp.group(rows)
+    assert t["id"] == "PSCP-a1" and len(t["lots"]) == 2 and t["publication_id"] == "300586071"
+    assert t["standing"] == "dynamic_purchasing_system" and t["cpvs"] == ["72220000", "79411000"]

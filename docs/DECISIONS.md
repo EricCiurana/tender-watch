@@ -241,3 +241,30 @@ profiles never share state, reports or tracking lists.
 
 Not covered: minor contracts, where much of a consultant's public work is. They
 are mostly awarded without a call, and the PLACSP feeds exclude them.
+
+## 024 — Solvency is checked in code, from PSCP's full notice
+
+The first real opportunity for a consultant profile (a technical office for
+Barcelona's culture institute) looked like a fit until its notice was read: a
+harmonised contract asking for 417,267.36 € of annual turnover and 333,813.89 €
+of similar work. Those numbers are in PSCP's full notice, which its website
+loads as JSON from a public address (`portal-api/documents-publicacio/json/<id>`,
+the publication number at the end of the notice link), without JavaScript. The
+agent reads it for each PSCP candidate (at most 40 a run) and compares the
+thresholds in euros with the profile in code: turnover with the best year,
+similar work with the best year's amount or, failing that, the largest contract,
+which can only prove that a threshold is met. A company under five years old is
+exempt from the record of similar work outside harmonised contracts. The result
+is a fact, not a filter: a company that falls short can still bid with another
+company's capacities or in a joint venture, and the model says so.
+
+## 025 — A weekly sweep for what is still open
+
+PSCP was asked only for what was published since the last run. Dynamic
+purchasing systems, which a company can join at any time while they are open,
+are published once and stay open for years, so they never appeared: the
+Diputació de Barcelona's system for local digital transformation services, open
+until October 2027, was found by hand. Now a profile's first run, and then one
+run a week, asks for every tender still open in its CPV codes, whatever its
+publication date; what was already reported is not reported again. Such tenders
+are marked (`standing`) and reported in their own section.
