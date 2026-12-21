@@ -64,6 +64,10 @@ def _merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     return merged
 
 
+PROFILE_NAME = r"[A-Za-z0-9_.-]+"
+LEGAL_FORMS = {"company", "natural_person", "to_decide"}
+
+
 def load_settings() -> dict[str, Any]:
     settings = yaml.safe_load((PACKAGE_DIR / "defaults.yaml").read_text(encoding="utf-8"))
     user_file = home_dir() / "settings.yaml"
@@ -76,10 +80,19 @@ def load_settings() -> dict[str, Any]:
         raise ConfigError("settings_version must be 1")
     if settings.get("report_language") not in LANGUAGES:
         raise ConfigError(f"report_language must be one of {sorted(LANGUAGES)}")
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+", str(settings.get("profile", ""))):
+    # One run can be for another profile than the default (the daily task runs
+    # every profile in daily_profiles, each with TW_PROFILE set).
+    if os.environ.get("TW_PROFILE"):
+        settings["profile"] = os.environ["TW_PROFILE"]
+    if not re.fullmatch(PROFILE_NAME, str(settings.get("profile", ""))):
         raise ConfigError("profile must be a plain file name, such as example or acme.local")
+    daily = settings.get("daily_profiles") or [settings["profile"]]
+    if not isinstance(daily, list) or not all(re.fullmatch(PROFILE_NAME, str(n)) for n in daily):
+        raise ConfigError("daily_profiles must list profile names, such as [acme, consultant]")
+    settings["daily_profiles"] = [str(n) for n in daily]
     if demo_mode():
         settings["profile"] = "example"
+        settings["daily_profiles"] = ["example"]
     return settings
 
 
@@ -132,6 +145,8 @@ def _validate_profile(p: dict[str, Any], path: Path) -> None:
     for key, value in company_lists.items():
         if value is not None and not (isinstance(value, list) and all(isinstance(v, str) for v in value)):
             fail(f"company.{key} must be a list of sentences")
+    if company.get("legal_form", "company") not in LEGAL_FORMS:
+        fail(f"company.legal_form must be one of {sorted(LEGAL_FORMS)}")
     founded = company.get("founded")
     if founded is not None and not isinstance(founded, date):
         fail("company.founded must be a date such as 2027-01-15")

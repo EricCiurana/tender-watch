@@ -13,3 +13,6 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 build/
+
+# Private notes (ideas, plans): kept in the project folder, never published
+private/

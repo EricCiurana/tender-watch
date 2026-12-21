@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] — 2026-12-21
+
+### Added
+- Several profiles every day: `daily_profiles` in settings.yaml; the daily task
+  runs each one and shows one notification per profile. `run.ps1 -Profile
+  <name>` runs one profile by hand (Claude Code).
+- Profiles for one person: `company.legal_form` (`company`, `natural_person`,
+  `to_decide`). The run instructions (v0.5) cover what a self-employed person
+  needs to bid, and whether one person can deliver the contract.
+- `TW_PROFILE`: one run, or one check, for another profile than the default.
+- Run instructions: two candidates that look like the same tender (a notice
+  published again or corrected) are assessed once, from the newer notice.
+
+### Changed
+- `python -m tender_watch.check` validates every daily profile.
+
 ## [0.4.0] — 2026-12-20
 
 ### Added

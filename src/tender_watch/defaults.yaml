@@ -5,6 +5,9 @@ settings_version: 1
 # Which profile to watch for: profiles/<name>.yaml in the agent's home folder
 profile: example
 
+# Profiles the daily task runs, one after the other (default: just the one above)
+# daily_profiles: [acme, consultant]
+
 # Language of the report and the tracking list
 report_language: es
 

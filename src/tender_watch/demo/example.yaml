@@ -17,6 +17,7 @@ company:
   employees: 25
   headquarters_nuts: ES300      # Comunidad de Madrid
   # Optional:
+  # legal_form: company         # or natural_person (self-employed), or to_decide
   # founded: 2027-01-15         # under five years old: the report checks the
   #                             # solvency rules for new companies
   # offerings:                  # what it sells, one sentence each

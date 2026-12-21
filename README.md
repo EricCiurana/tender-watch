@@ -10,12 +10,13 @@ profile, and writes a report with one card per tender: what is being bought, by
 whom, budget, deadline, and how well it fits. A tracking list keeps every
 tender found, with a status the team edits (interesting, discarded, bidding).
 
-> **Status:** v0.4 — PLACSP (its own feed and the regional platforms aggregated
+> **Status:** v0.5 — PLACSP (its own feed and the regional platforms aggregated
 > into it), Catalonia's PSCP, and TED (Spain or the whole EU); exact
 > filters in code, including keywords for broad CPV codes; fit assessed by the
 > model against the profile, its red lines and, for new companies, the solvency
-> rules that apply to them; daily report, Excel tracking list, and a daily
-> scheduled task with a Windows notification.
+> rules that apply to them; profiles for companies or for one person;
+> daily report, Excel tracking list, and a daily scheduled task for several
+> profiles with a Windows notification each.
 
 ## Principles
 
@@ -25,8 +26,10 @@ tender found, with a status the team edits (interesting, discarded, bidding).
   filtered in code. The model only assesses fit and writes the cards.
 - **Every statement has a source.** Each card links to the official notice, so
   a person can check it. The agent informs a decision; it never makes it.
-- **One profile per company.** Profiles are separate files, so the same agent can
-  serve several companies without mixing their data.
+- **One profile per company (or person).** Profiles are separate files, so the
+  same agent can serve several companies, or a consultant, without mixing their
+  data. `daily_profiles` in settings.yaml lists the ones the daily task runs;
+  `run.ps1 -Profile <name>` runs one by hand.
 - **Engine-agnostic.** An MCP server plus an `AGENTS.md`, run by Claude Code or
   Antigravity with your own sign-in. Same approach as
   [WinUpdate Guardian](https://github.com/EricCiurana/winupdate-guardian).
@@ -52,7 +55,8 @@ For your own company, copy `%LOCALAPPDATA%\tender-watch\profiles\example.yaml` t
 your CPV codes, regions, budget range and solvency, and set `profile: <name>` in
 `%LOCALAPPDATA%\tender-watch\settings.yaml`. Profiles never live in the repository.
 
-Optional profile fields (see `example.yaml`): `countries` (search TED in other EU
+Optional profile fields (see `example.yaml`): `legal_form` (`natural_person`
+for a self-employed consultant), `countries` (search TED in other EU
 countries, or `EU`), `keywords` (broad CPV codes such as all IT or all R&D count
 only with one of your words), `founded` (a company under five years old has
 different solvency rules), `offerings`, `team` and `red_lines` (conditions you
@@ -62,6 +66,8 @@ profile, see what TED finds for it and what would pass its filters:
 ```powershell
 & "$env:LOCALAPPDATA\tender-watch\venv\Scripts\python.exe" -m tender_watch.ted --check --days 30
 ```
+
+For a profile other than the default, set `$env:TW_PROFILE = "<name>"` first.
 
 To see what each PLACSP feed and PSCP hold right now, by region and for
 Catalonia's main buyers:
@@ -125,7 +131,8 @@ Tests run offline on the packaged demo data and fail if anything touches the net
 | 0.2 | Full TED notices: estimated value, procedure, lots, selection and awarding criteria; exact PLACSP–TED matching |
 | 0.3 | Real company profiles: the whole EU, keywords for broad CPV codes, red lines, new companies |
 | 0.4 | Catalonia's platform (PSCP) and PLACSP's aggregation feed; duplicates across sources; daily scheduled task and notification |
-| next | Decided with the data of the daily runs: the company's legal purpose and reserved contracts; reading the tender documents (pliegos) |
+| 0.5 | Several daily profiles; profiles for one person (self-employed consultant) |
+| next | Decided with the data of the daily runs: a weekly report of who wins contracts in the profile's field; the company's legal purpose and reserved contracts; reading the tender documents (pliegos) |
 | later | Regional platforms |
 
 See [`docs/DECISIONS.md`](docs/DECISIONS.md) for the reasoning behind the design.

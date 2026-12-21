@@ -10,10 +10,14 @@
     Use the packaged demo snapshot (fictional company, real and fictional
     tenders) instead of today's official data. Saved as demo-<...>.
     Each demo run starts from scratch.
+.PARAMETER Profile
+    Run for this profile (profiles\<name>.yaml) instead of the one settings.yaml
+    names. The daily task uses it for each profile in daily_profiles.
 #>
 [CmdletBinding()]
 param(
-    [switch]$Demo
+    [switch]$Demo,
+    [string]$Profile = ''
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\common.ps1')
@@ -23,6 +27,20 @@ $McpConfig = Join-Path $Workspace 'mcp.json'
 $TokenFile = Join-Path $AgentHome 'secrets\claude-oauth-token.dpapi'
 if (-not (Test-Path $McpConfig)) { throw 'Tender Watch is not installed (or is outdated). Run install.ps1.' }
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { throw 'Claude Code (claude) is not installed or not on PATH.' }
+
+if ($Profile) {
+    if ($Demo) { throw 'The demo has its own profile: use -Demo or -Profile, not both.' }
+    if ($Profile -notmatch '^[A-Za-z0-9_.-]+$') { throw "Not a profile name: $Profile" }
+    # The same MCP server, told which profile to use.
+    $config = [IO.File]::ReadAllText($McpConfig) | ConvertFrom-Json
+    $server = $config.mcpServers.tenders
+    $vars = [ordered]@{}
+    if ($server.env) { foreach ($v in $server.env.PSObject.Properties) { $vars[$v.Name] = $v.Value } }
+    $vars['TW_PROFILE'] = $Profile
+    $server | Add-Member -NotePropertyName env -NotePropertyValue ([pscustomobject]$vars) -Force
+    $McpConfig = Join-Path $Workspace "mcp-$Profile.json"
+    [IO.File]::WriteAllText($McpConfig, ($config | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
+}
 
 $allowed = ($AllTools | ForEach-Object { "mcp__tenders__$_" }) -join ','
 $denied  = 'Bash,Edit,Write,WebFetch,WebSearch'

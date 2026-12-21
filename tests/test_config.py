@@ -40,3 +40,33 @@ def test_a_profile_for_a_new_company_in_the_eu(tmp_path, monkeypatch):
 def test_profile_mistakes_are_explained(tmp_path, monkeypatch, changes):
     with pytest.raises(config.ConfigError):
         write_profile(tmp_path, monkeypatch, **changes)
+
+
+def test_daily_profiles_and_one_run_for_another_profile(tmp_path, monkeypatch):
+    monkeypatch.delenv("TW_DEMO", raising=False)
+    home = config.home_dir()
+    home.mkdir(parents=True, exist_ok=True)
+    (home / "settings.yaml").write_text("settings_version: 1\nprofile: acme\ndaily_profiles: [acme, consultant]\n",
+                                        encoding="utf-8")
+    settings = config.load_settings()
+    assert settings["profile"] == "acme" and settings["daily_profiles"] == ["acme", "consultant"]
+    monkeypatch.setenv("TW_PROFILE", "consultant")
+    assert config.load_settings()["profile"] == "consultant"
+    monkeypatch.setenv("TW_PROFILE", "../secrets")
+    with pytest.raises(config.ConfigError):
+        config.load_settings()
+
+
+def test_daily_profiles_default_to_the_profile(tmp_path, monkeypatch):
+    monkeypatch.delenv("TW_DEMO", raising=False)
+    home = config.home_dir()
+    home.mkdir(parents=True, exist_ok=True)
+    (home / "settings.yaml").write_text("settings_version: 1\nprofile: acme\n", encoding="utf-8")
+    assert config.load_settings()["daily_profiles"] == ["acme"]
+
+
+def test_a_natural_person(tmp_path, monkeypatch):
+    p = write_profile(tmp_path, monkeypatch, company__legal_form="natural_person")
+    assert p["company"]["legal_form"] == "natural_person"
+    with pytest.raises(config.ConfigError):
+        write_profile(tmp_path, monkeypatch, company__legal_form="freelancer")

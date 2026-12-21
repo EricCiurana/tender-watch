@@ -225,3 +225,19 @@ PLACSP or PSCP; a Catalan tender that also reaches PLACSP's aggregation feed is
 kept from PSCP, its source; a tender that PSCP takes from PLACSP is kept from
 PLACSP, which has more detail. Tenders of both Spanish platforms are remembered
 until their deadline, so a TED copy published days later is still recognised.
+
+## 023 — One agent, several profiles, also for one person
+
+A consultant looking for work in the same sources needs the same machinery:
+sources, filters, duplicates, report, tracking list, daily task. A second agent
+would duplicate all of it. What changes is who bids, so it goes in the profile
+(`company.legal_form`) and in the run instructions: a natural person can bid if
+registered as self-employed, proves solvency with personal qualifications and
+track record, and above all must be able to deliver the contract alone; signs
+that a team is needed lower the fit. The daily task now runs every profile in
+`daily_profiles`, one after the other; each run tells the MCP server its profile
+through `TW_PROFILE`, set in a per-profile copy of the MCP configuration, so the
+profiles never share state, reports or tracking lists.
+
+Not covered: minor contracts, where much of a consultant's public work is. They
+are mostly awarded without a call, and the PLACSP feeds exclude them.
